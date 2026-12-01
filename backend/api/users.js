@@ -4,7 +4,7 @@ export default usersRouter;
 
 import requireBody from "#middleware/requireBody";
 import { createToken } from "#utils/jwt";
-import { createUser } from "#db/queries/users";
+import { createUser, getUserByEmailAndPassword } from "#db/queries/users";
 
 usersRouter
   .route("/register")
@@ -22,7 +22,7 @@ usersRouter
   .post(requireBody(["email", "password"]), async (req, res) => {
     const { email, password } = req.body;
 
-    const user = await getUserByUsernameAndPassword(email, password);
+    const user = await getUserByEmailAndPassword(email, password);
     if (!user) {
       return res.status(401).send("Invalid email or password.");
     }

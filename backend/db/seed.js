@@ -42,7 +42,7 @@ async function seed() {
     colors.push(await createLookup("color", title, i + 1, user1.id));
   }
 
-  // Forms require a status, so seed a couple of statuses too
+  // Statuses
   await createLookup("form_status", "Draft", 1, user1.id);
   const published = await createLookup("form_status", "Published", 2, user1.id);
 
