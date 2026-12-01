@@ -4,29 +4,29 @@ export default usersRouter;
 
 import requireBody from "#middleware/requireBody";
 import { createToken } from "#utils/jwt";
-import { createUser, getUserByUsernameAndPassword } from "#db/queries/users";
+import { createUser } from "#db/queries/users";
 
 usersRouter
   .route("/register")
-  .post(requireBody(["username", "password"]), async (req, res) => {
-    const { username, password } = req.body;
+  .post(requireBody(["email", "password"]), async (req, res) => {
+    const { email, password } = req.body;
 
-    const user = await createUser(username, password);
-    const token = createToken({ id: user.id, username: user.username });
+    const user = await createUser(email, password);
+    const token = createToken({ id: user.id, email: user.email });
 
     res.status(201).send(token);
   });
 
 usersRouter
   .route("/login")
-  .post(requireBody(["username", "password"]), async (req, res) => {
-    const { username, password } = req.body;
+  .post(requireBody(["email", "password"]), async (req, res) => {
+    const { email, password } = req.body;
 
-    const user = await getUserByUsernameAndPassword(username, password);
+    const user = await getUserByUsernameAndPassword(email, password);
     if (!user) {
       return res.status(401).send("Invalid email or password.");
     }
 
-    const token = createToken({ id: user.id, username: user.username });
+    const token = createToken({ id: user.id, email: user.email });
     res.send(token);
   });
