@@ -87,3 +87,22 @@ export async function deleteQuestionOption(id) {
   } = await db.query(sql, [id]);
   return question_option;
 }
+
+// All options of a question in order
+export async function getQuestionOptionsByQuestion(questionId) {
+  const { rows } = await db.query(
+    `SELECT * FROM question_option WHERE question_id = $1 ORDER BY sort_order, id`,
+    [questionId],
+  );
+  return rows;
+}
+
+export async function getNextQuestionOptionSortOrder(questionId) {
+  const {
+    rows: [row],
+  } = await db.query(
+    `SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM question_option WHERE question_id = $1`,
+    [questionId],
+  );
+  return row.next;
+}

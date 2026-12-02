@@ -9,6 +9,7 @@ import getUserFromToken from "#middleware/getUserFromToken";
 import usersRouter from "#api/users";
 import optionsRouter from "#api/options";
 import formsRouter from "#api/forms";
+import questionsRouter from "#api/questions";
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -18,6 +19,7 @@ app.use(getUserFromToken);
 app.use("/users", usersRouter);
 app.use("/options", optionsRouter);
 app.use("/forms", formsRouter);
+app.use("/questions", questionsRouter);
 
 app.use((err, req, res, next) => {
   // A switch statement can be used instead of if statements
