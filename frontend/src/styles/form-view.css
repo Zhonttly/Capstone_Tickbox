@@ -1,0 +1,38 @@
+/* Page 2: created / respondent form; Page 3: submission landing */
+.live-banner { display: flex; flex-direction: column; gap: 12px; }
+.live-banner__title { font-size: 0.9375rem; font-weight: 600; color: #14202e; }
+.live-banner__row { display: flex; gap: 8px; flex-wrap: wrap; }
+.live-banner__row .input { flex: 1; min-width: 180px; }
+
+.respondent-card { display: flex; flex-direction: column; gap: 12px; }
+.respondent-card__title { font-size: 1.125rem; font-weight: 500; color: #14202e; }
+.respondent-card__title .badge--required { margin-left: 4px; }
+.respondent-card .input,
+.respondent-card .select { max-width: 360px; }
+.respondent-card .textarea { max-width: 100%; }
+
+.range { width: 100%; height: 24px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 2px; background: #b9d3ea; border-radius: 999px; }
+.range::-moz-range-track { height: 2px; background: #b9d3ea; border-radius: 999px; }
+.range::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -8px; background: #5b9fdc; border: 0; border-radius: 50%; }
+.range::-moz-range-thumb { width: 18px; height: 18px; background: #5b9fdc; border: 0; border-radius: 50%; }
+.range__labels { display: flex; justify-content: space-between; font-size: 0.8125rem; color: #6b7885; }
+.range__labels strong { color: #14202e; font-weight: 600; }
+
+.form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Submission landing */
+.submission { width: 100%; max-width: 640px; text-align: center; }
+.submission__body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; }
+.submission__icon {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  color: #14202e;
+  background: #e3eefa;
+  border: 1px solid #b9d3ea;
+  border-radius: 50%;
+}
+.submission__form-name { font-size: 0.8125rem; color: #6b7885; }
+.submission .subtitle { max-width: 36ch; }
