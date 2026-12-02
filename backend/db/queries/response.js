@@ -1,4 +1,7 @@
 import db from "#db/client";
+import withTransaction from "#db/transaction";
+import { createAnswer } from "#db/queries/answer";
+import { createAnswerOption } from "#db/queries/answer_option";
 
 // Create a new response
 export async function createResponse(formId) {
@@ -131,4 +134,24 @@ export async function getFormResults(formId) {
   });
 
   return { total_responses: count, questions: results };
+}
+
+// Creates a response with its answers in one transaction.
+// Each answer: { question_id, text?, number?, date?, option_ids? } (already validated)
+export async function createResponseWithAnswers(formId, answers) {
+  const responseId = await withTransaction(async () => {
+    const response = await createResponse(formId);
+    for (const { question_id, text, number, date, option_ids = [] } of answers) {
+      const answer = await createAnswer(response.id, question_id, {
+        text,
+        number,
+        date,
+      });
+      for (const optionId of option_ids) {
+        await createAnswerOption(answer.id, optionId);
+      }
+    }
+    return response.id;
+  });
+  return getResponseByIdAndForm(responseId, formId);
 }

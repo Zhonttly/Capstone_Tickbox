@@ -201,3 +201,18 @@ export async function duplicateForm(id, userId) {
   });
   return getFormWithOwner(newId);
 }
+
+// A form only if it is Published (public view); owner/audit columns omitted
+export async function getPublishedForm(id) {
+  const sql = `
+  SELECT f.id, f.title, f.description, f.site_bg_color, f.form_bg_color,
+    f.published_at, l.title AS status
+  FROM form f
+  JOIN lookup l ON l.id = f.status_id
+  WHERE f.id = $1 AND f.status_id = ${PUBLISHED_ID}
+  `;
+  const {
+    rows: [form],
+  } = await db.query(sql, [id]);
+  return form;
+}
