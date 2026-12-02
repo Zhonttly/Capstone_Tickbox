@@ -29,3 +29,25 @@ export async function createLookup(category, title, sort_order, userId) {
   } = await db.query(sql, [category, title, sort_order, userId]);
   return lookup;
 }
+
+// Find a lookup by category and (case-insensitive) title
+export async function getLookup(category, title) {
+  const {
+    rows: [lookup],
+  } = await db.query(
+    `SELECT * FROM lookup WHERE category = $1 AND LOWER(title) = LOWER($2)`,
+    [category, title],
+  );
+  return lookup;
+}
+
+// Find a lookup by id within a category
+export async function getLookupById(category, id) {
+  const {
+    rows: [lookup],
+  } = await db.query(`SELECT * FROM lookup WHERE category = $1 AND id = $2`, [
+    category,
+    id,
+  ]);
+  return lookup;
+}

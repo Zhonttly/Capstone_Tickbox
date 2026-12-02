@@ -35,6 +35,32 @@ export async function createQuestionOption(
   return question_option;
 }
 
+// Get an option along with the id of the user who owns its form
+export async function getQuestionOptionWithOwner(id) {
+  const sql = `
+  SELECT qo.*, f.owner_user_id
+  FROM question_option qo
+  JOIN question q ON q.id = qo.question_id
+  JOIN form f ON f.id = q.form_id
+  WHERE qo.id = $1
+  `;
+  const {
+    rows: [question_option],
+  } = await db.query(sql, [id]);
+  return question_option;
+}
+
+// True if any answer has selected this option
+export async function questionOptionHasAnswers(id) {
+  const sql = `
+  SELECT EXISTS (SELECT 1 FROM answer_option WHERE option_id = $1) AS has_answers
+  `;
+  const {
+    rows: [{ has_answers }],
+  } = await db.query(sql, [id]);
+  return has_answers;
+}
+
 // Update the label of an option
 export async function updateQuestionOption(id, label, userId) {
   const sql = `
