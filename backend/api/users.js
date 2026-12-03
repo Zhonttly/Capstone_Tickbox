@@ -13,12 +13,13 @@ function normalizeEmail(email) {
 
 usersRouter
   .route("/register")
-  .post(requireBody(["email", "password"]), async (req, res) => {
+  .post(requireBody(["email", "password", "displayName"]), async (req, res) => {
     const { password } = req.body;
     const email = normalizeEmail(req.body.email);
     if (!email) return res.status(400).send("Invalid email.");
+    const displayName = String(req.body.displayName).trim();
 
-    const user = await createUser(email, password);
+    const user = await createUser(email, password, displayName);
     const token = createToken({ id: user.id, email: user.email });
 
     res.status(201).send(token);
