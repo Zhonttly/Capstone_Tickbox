@@ -3,12 +3,14 @@ import FormHeader from "./FormHeader.jsx";
 import AddQuestionButton from "./AddQuestionButton.jsx";
 import QuestionList from "./QuestionList.jsx";
 import EditorFooter from "./EditorFooter.jsx";
+import FormView from "./FormView.jsx";
 
 /** Form editor page (local state only; no backend yet) */
 export default function FormEditorPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [questions, setQuestions] = useState([]);
+  const [isViewing, setIsViewing] = useState(false);
 
   function addQuestion() {
     setQuestions((prev) => [
@@ -18,13 +20,18 @@ export default function FormEditorPage() {
         label: "",
         required: false,
         type: "", // unselected until the user picks a question type
-        options: Array.from({ length: 3 }, () => ({ id: crypto.randomUUID(), label: "" })),
+        options: Array.from({ length: 3 }, () => ({
+          id: crypto.randomUUID(),
+          label: "",
+        })),
       },
     ]);
   }
 
   function updateQuestion(id, changes) {
-    setQuestions((prev) => prev.map((q) => (q.id === id ? { ...q, ...changes } : q)));
+    setQuestions((prev) =>
+      prev.map((q) => (q.id === id ? { ...q, ...changes } : q)),
+    );
   }
 
   function deleteQuestion(id) {
@@ -33,6 +40,20 @@ export default function FormEditorPage() {
 
   // Copy is not implemented yet
   function copyQuestion() {}
+
+  if (isViewing) {
+    return (
+      <>
+        <FormView
+          title={title}
+          description={description}
+          questions={questions}
+          onEdit={() => setIsViewing(false)}
+        />
+        <EditorFooter isViewing onToggleView={() => setIsViewing(false)} />
+      </>
+    );
+  }
 
   return (
     <>
@@ -58,7 +79,7 @@ export default function FormEditorPage() {
           </div>
         </div>
       </main>
-      <EditorFooter />
+      <EditorFooter isViewing={false} onToggleView={() => setIsViewing(true)} />
     </>
   );
 }
