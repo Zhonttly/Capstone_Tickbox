@@ -35,7 +35,9 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
           <input
             type="checkbox"
             checked={question.required}
-            onChange={(e) => onChange(question.id, { required: e.target.checked })}
+            onChange={(e) =>
+              onChange(question.id, { required: e.target.checked })
+            }
           />
           <span className="checkbox__label">Required</span>
         </label>
@@ -45,7 +47,9 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
           aria-label="Copy question"
           onClick={() => onCopy(question.id)}
         >
-          <span className="material-symbols-outlined" aria-hidden="true">content_copy</span>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            content_copy
+          </span>
         </button>
         <button
           type="button"
@@ -53,7 +57,9 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
           aria-label="Delete question"
           onClick={() => onDelete(question.id)}
         >
-          <span className="material-symbols-outlined" aria-hidden="true">delete</span>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            delete
+          </span>
         </button>
       </div>
     </article>

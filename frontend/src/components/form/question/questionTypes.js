@@ -18,5 +18,17 @@ export const QUESTION_TYPE_DESCRIPTIONS = {
   Scale: "Respondents rate on a numeric scale.",
 };
 
+/** True if the string is a whole number such as "3", "-2" or "0" */
+export const isIntegerString = (s) => /^-?\d+$/.test(String(s ?? "").trim());
+
+/** Parsed scale bounds; valid only when both are integers and min < max */
+export function getScaleRange(question) {
+  const minOk = isIntegerString(question.scaleMin);
+  const maxOk = isIntegerString(question.scaleMax);
+  const min = minOk ? parseInt(question.scaleMin, 10) : null;
+  const max = maxOk ? parseInt(question.scaleMax, 10) : null;
+  return { min, max, minOk, maxOk, valid: minOk && maxOk && min < max };
+}
+
 /** Types whose body is an editable list of options */
 export const OPTION_TYPES = ["Multiple Choice", "Dropdown", "Checkbox"];

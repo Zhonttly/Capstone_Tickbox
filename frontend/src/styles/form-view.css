@@ -33,6 +33,13 @@
   color: #d64545;
   margin-left: 2px;
 }
+.respondent-card--error {
+  border-color: #d64545;
+}
+.field-error {
+  font-size: 0.8125rem;
+  color: #d64545;
+}
 .view-title {
   font-size: 2rem;
   font-weight: 600;
@@ -52,6 +59,9 @@
 }
 
 .range {
+  position: relative;
+  z-index: 1; /* keep the handle above the tick marks */
+  display: block;
   width: 100%;
   height: 24px;
   margin: 0;
@@ -85,11 +95,61 @@
   border: 0;
   border-radius: 50%;
 }
+/* Ticks and numbers line up with the slider thumb centre (thumb is 18px wide) */
+.range__ticks,
+.range__numbers {
+  position: relative;
+  --thumb: 18px;
+}
+/* Pull the ticks up so they start at the bottom edge of the 2px track
+   (track is vertically centred in the 24px-high input: 11px–13px) */
+.range__ticks {
+  height: 10px;
+  margin-top: -11px;
+  pointer-events: none;
+}
+.range__tick {
+  position: absolute;
+  top: 0;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pos));
+  width: 1px;
+  height: 6px;
+  background: #b9d3ea;
+  transform: translateX(-50%);
+}
+.range__tick--major {
+  height: 10px;
+  background: #6b7885;
+}
+.range__numbers {
+  height: 1.25rem;
+  font-size: 0.8125rem;
+}
+.range__number {
+  position: absolute;
+  top: 2px;
+  left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--pos));
+  transform: translateX(-50%);
+  color: #14202e;
+  font-weight: 600;
+}
 .range__labels {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   font-size: 0.8125rem;
   color: #6b7885;
+}
+.range__label--end {
+  text-align: right;
+}
+.range__value {
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  color: #6b7885;
+}
+.range__value strong {
+  color: #14202e;
 }
 .range__labels strong {
   color: #14202e;
@@ -100,6 +160,11 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.form-actions--split {
+  justify-content: space-between;
+  align-items: center;
 }
 
 /* Submission landing */

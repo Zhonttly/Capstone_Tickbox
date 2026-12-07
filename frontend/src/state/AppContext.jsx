@@ -1,19 +1,11 @@
 import { createContext, useContext, useState } from "react";
+import { apiFetch } from "../api/client.js";
 
 const AppContext = createContext(null);
 
-// POST credentials to an auth endpoint and return the token.
-// The backend returns the JWT (or the error message) as plain text.
-async function authenticate(path, body) {
-  const res = await fetch(`/api/users/${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(text || "Something went wrong.");
-  return text;
-}
+// POST credentials to an auth endpoint and return the token (plain text).
+const authenticate = (path, body) =>
+  apiFetch(`/users/${path}`, { method: "POST", body });
 
 export function AppProvider({ children }) {
   const [token, setToken] = useState(null);

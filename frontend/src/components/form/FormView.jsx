@@ -1,4 +1,4 @@
-import RespondentQuestion from "./RespondentQuestion.jsx";
+import RespondentQuestion from "./question/RespondentQuestion.jsx";
 
 /** Read-only preview of the form as a respondent would see it (no submit) */
 export default function FormView({ title, description, questions, onEdit }) {

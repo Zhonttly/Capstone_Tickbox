@@ -1,7 +1,8 @@
 import { OPTION_TYPES } from "./questionTypes.js";
 import OptionList from "./OptionList.jsx";
-import TextInputPreview from "./TextInputPreview.jsx";
+import TextInputPreview from "../TextInputPreview.jsx";
 import CalendarPreview from "./CalendarPreview.jsx";
+import ScaleEditor from "./ScaleEditor.jsx";
 
 /** Type-specific body of a question card */
 export default function QuestionBody({ question, onChange }) {
@@ -15,6 +16,8 @@ export default function QuestionBody({ question, onChange }) {
   }
   if (question.type === "Text Input") return <TextInputPreview />;
   if (question.type === "Calendar") return <CalendarPreview />;
-  // Scale: not implemented yet
+  if (question.type === "Scale") {
+    return <ScaleEditor question={question} onChange={onChange} />;
+  }
   return null;
 }

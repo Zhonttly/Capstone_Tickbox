@@ -39,6 +39,14 @@
   color: #2d5f93;
   border-bottom: 2px solid transparent;
 }
+button.navbar__link {
+  background: none;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
 .navbar__link--active {
   color: #14202e;
   font-weight: 500;
