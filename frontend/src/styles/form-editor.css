@@ -1,0 +1,222 @@
+/* Left: question list */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.question-list__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.question-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.question-list__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.question-list__item:hover {
+  background: #f2f7fd;
+}
+.question-list__item--active {
+  background: #f2f7fd;
+  border-color: #b9d3ea;
+}
+.question-list__item--dragging {
+  opacity: 0.5;
+}
+.question-list__item--drop-target {
+  border-top: 2px solid #5b9fdc;
+}
+.question-list__text {
+  flex: 1;
+  min-width: 0;
+}
+.question-list__title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #14202e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.question-list__type {
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+.drag-handle {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  color: #6b7885;
+  cursor: grab;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.app__main:has(.page--editor) {
+  display: flex;
+  flex-direction: column;
+}
+.page--editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+.page--editor .editor-grid {
+  flex: 1;
+}
+
+/* Center: header + question cards */
+.editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  align-self: stretch;
+}
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-header .input--ghost + .input--ghost {
+  font-size: 0.9375rem;
+  color: #6b7885;
+}
+
+/* Full-width action bar pinned to the viewport bottom, shadow instead of border */
+.editor-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #ffffff;
+  box-shadow: 0 -4px 12px rgba(20, 32, 46, 0.08);
+}
+.editor-footer__inner {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+.question-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.question-card:focus {
+  outline: none;
+}
+.question-card:focus-within {
+  border: 2px solid #5b9fdc;
+  padding: 19px;
+}
+.question-card--active {
+  border: 2px solid #5b9fdc;
+  padding: 19px;
+}
+.question-card__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 12px;
+}
+.question-card__preview {
+  padding-bottom: 8px;
+  font-size: 0.8125rem;
+  color: #6b7885;
+  border-bottom: 1px dotted #b9d3ea;
+  width: 70%;
+}
+.question-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #dce8f4;
+}
+.question-card__footer .checkbox {
+  margin-right: auto;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.option-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+}
+.question-card__description {
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+.option-list__add {
+  align-self: flex-start;
+}
+.date-preview {
+  max-width: 220px;
+}
+.option-row__index {
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+.option-help {
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+.option-help--error {
+  color: #d64545;
+}
+.scale-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+/* Right: design panel */
+.design-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.design-panel__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.design-panel__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #14202e;
+}
+.design-panel__label span {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #6b7885;
+}

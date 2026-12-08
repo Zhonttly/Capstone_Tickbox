@@ -8,7 +8,7 @@ export default function Error404() {
         <h1 className="gradient-title gradient-title--md">404</h1>
         <div className="subtitle">Page not found.</div>
         <Link className="link-btn" to="/">
-          Back to request form
+          Back to home page
         </Link>
       </div>
     </main>

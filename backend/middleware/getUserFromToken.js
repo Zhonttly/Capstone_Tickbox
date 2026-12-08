@@ -10,7 +10,7 @@ export default async function getUserFromToken(req, res, next) {
 
   const token = authorization.split(" ")[1];
   try {
-    const { id, username } = verifyToken(token);
+    const { id, email } = verifyToken(token);
     const user = await getUserById(id);
     req.user = user;
     next();

@@ -1,0 +1,329 @@
+/* Cards */
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dce8f4;
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(20, 32, 46, 0.04),
+    0 6px 18px rgba(60, 110, 160, 0.08);
+}
+.card--accent::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: #bfdcf2;
+}
+.card--accent {
+  padding-top: 26px;
+}
+.card--selected {
+  border: 2px solid #5b9fdc;
+  padding: 19px;
+}
+
+/* Buttons */
+.btn,
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #14202e;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #b9d3ea;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.btn:hover,
+.link-btn:hover {
+  background: #f2f7fd;
+}
+.btn--primary {
+  background: #bfdcf2;
+  border-color: #8fbfe6;
+}
+.btn--primary:hover {
+  background: #8fbfe6;
+}
+.btn--outline {
+  background: #ffffff;
+}
+.btn--dashed {
+  background: #f2f7fd;
+  border-style: dashed;
+}
+.btn--block {
+  display: flex;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.9375rem;
+}
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #2f72b8;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.icon-btn:hover {
+  background: #f2f7fd;
+}
+.icon-btn--danger:hover {
+  color: #d64545;
+  background: #fdeeee;
+}
+
+/* Form controls */
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 10px 12px;
+  color: #14202e;
+  background: #ffffff;
+  border: 1px solid #dce8f4;
+  border-radius: 10px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: #6b7885;
+}
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: #5b9fdc;
+  box-shadow: 0 0 0 3px rgba(91, 159, 220, 0.35);
+}
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%232f72b8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.input--invalid {
+  border-color: #d64545;
+}
+
+.input--ghost {
+  padding-left: 0;
+  padding-right: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #b9d3ea;
+  border-radius: 0;
+}
+.input--ghost:focus {
+  border-bottom-color: #5b9fdc;
+  box-shadow: none;
+}
+.input--title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #14202e;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.checkbox input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  display: inline-grid;
+  place-content: center;
+  background: #fff;
+  border: 1.5px solid #b9d3ea;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.checkbox input:checked {
+  background: #2f72b8;
+  border-color: #2f72b8;
+}
+.checkbox input[type="checkbox"]:checked::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.checkbox input[type="radio"] {
+  border-radius: 50%;
+}
+.checkbox input[type="radio"]:checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+.checkbox input:focus-visible {
+  outline: 2px solid #8fbfe6;
+  outline-offset: 2px;
+}
+.checkbox__label {
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+
+/* Badges */
+.badge--required {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #6b7885;
+}
+.badge--type {
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  color: #2d5f93;
+  background: #f2f7fd;
+  border: 1px solid #dce8f4;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Segmented control (auth tabs, chart toggle) */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f2f7fd;
+  border: 1px solid #dce8f4;
+  border-radius: 10px;
+}
+.segmented--inline {
+  display: inline-flex;
+}
+.segmented__item {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 0.8125rem;
+  color: #6b7885;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.segmented__item--active {
+  font-weight: 600;
+  color: #14202e;
+  background: #bfdcf2;
+  border-color: #8fbfe6;
+}
+
+/* Color swatches */
+.swatch-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid #b9d3ea;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.swatch--white {
+  background: #ffffff;
+}
+.swatch--blue {
+  background: #e3eefa;
+}
+.swatch--green {
+  background: #dff2e3;
+}
+.swatch--lavender {
+  background: #ebe6f7;
+}
+.swatch--peach {
+  background: #fbe6da;
+}
+.swatch--selected {
+  border: 2px solid #5b9fdc;
+  box-shadow: 0 0 0 2px #ffffff inset;
+  color: #14202e;
+}
+
+/* Banners / alerts */
+.banner {
+  padding: 16px;
+  background: #f2f7fd;
+  border: 1px solid #dce8f4;
+  border-radius: 16px;
+}
+.alert--error {
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  color: #d64545;
+  background: #fdeeee;
+  border: 1px solid #f3c4c4;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
