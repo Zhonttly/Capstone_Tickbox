@@ -20,7 +20,11 @@ let counter = 0;
 const uniqueEmail = (prefix = "test") =>
   `${prefix}.${Date.now()}.${counter++}@example.com`;
 
-const register = (body) => request(app).post("/users/register").send(body);
+// displayName is required by the API, so default it; tests override it to omit/blank it
+const register = (body) =>
+  request(app)
+    .post("/users/register")
+    .send({ displayName: "Test User", ...body });
 const login = (body) => request(app).post("/users/login").send(body);
 
 beforeAll(async () => {
@@ -64,9 +68,23 @@ describe("POST /users/register", () => {
     ["empty password", { email: "someone@example.com", password: "" }],
     ["whitespace-only email", { email: "   ", password: "password1" }],
     ["whitespace-only password", { email: "someone@example.com", password: "   " }],
+    ["missing displayName", { email: "someone@example.com", password: "password1", displayName: undefined }],
+    ["empty displayName", { email: "someone@example.com", password: "password1", displayName: "" }],
+    ["whitespace-only displayName", { email: "someone@example.com", password: "password1", displayName: "   " }],
   ])("returns 400 for %s", async (_name, body) => {
     const res = await register(body);
     expect(res.status).toBe(400);
+  });
+
+  it("stores the trimmed display name", async () => {
+    const email = uniqueEmail();
+    const res = await register({ email, password: "password1", displayName: "  Jane Doe  " });
+    expect(res.status).toBe(201);
+    const { rows } = await db.query(
+      "SELECT display_name FROM users WHERE email = $1",
+      [email],
+    );
+    expect(rows[0].display_name).toBe("Jane Doe");
   });
 
   it("returns 400 when there is no request body", async () => {

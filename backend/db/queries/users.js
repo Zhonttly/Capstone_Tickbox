@@ -2,7 +2,7 @@ import db from "#db/client";
 import bcrypt from "bcrypt";
 
 // Create a new user
-export async function createUser(email, password, displayName = email) {
+export async function createUser(email, password, displayName) {
   const sql = `
   INSERT INTO users
     (display_name, email, password, active, created_at, updated_at)
