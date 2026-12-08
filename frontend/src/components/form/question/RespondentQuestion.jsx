@@ -39,9 +39,9 @@ export default function RespondentQuestion({
     <article
       id={`question-${id}`}
       data-question-id={id}
-      className={`card respondent-card${error ? " respondent-card--error" : ""}`}
+      className={`card respondent-card${error ? " respondent-card-error" : ""}`}
     >
-      <h3 className="respondent-card__title">
+      <h3 className="respondent-card_title">
         {label || "Untitled question"}
         {required && <span className="required-mark" aria-label="required"> *</span>}
       </h3>
@@ -146,7 +146,7 @@ function ScaleInput({ question, value, onChange }) {
 
   return (
     <div data-answered={value !== null}>
-      <p className="range__value">
+      <p className="range_value">
         Selected: <strong>{current}</strong>
       </p>
       <input
@@ -159,25 +159,25 @@ function ScaleInput({ question, value, onChange }) {
         aria-label={question.label || "Scale"}
         onChange={(e) => onChange(parseInt(e.target.value, 10))}
       />
-      <div className="range__ticks" aria-hidden="true">
+      <div className="range_ticks" aria-hidden="true">
         {ticks.map((t) => (
           <span
             key={t.value}
-            className={`range__tick${t.major ? " range__tick--major" : ""}`}
+            className={`range_tick${t.major ? " range_tick-major" : ""}`}
             style={{ "--pos": (t.value - min) / span }}
           />
         ))}
       </div>
-      <div className="range__numbers" aria-hidden="true">
+      <div className="range_numbers" aria-hidden="true">
         {[min, (min + max) / 2, max].map((n, i) => (
-          <strong key={i} className="range__number" style={{ "--pos": (n - min) / span }}>
+          <strong key={i} className="range_number" style={{ "--pos": (n - min) / span }}>
             {n}
           </strong>
         ))}
       </div>
-      <div className="range__labels">
-        <span className="range__label--start">{question.scaleMinLabel}</span>
-        <span className="range__label--end">{question.scaleMaxLabel}</span>
+      <div className="range_labels">
+        <span className="range_label-start">{question.scaleMinLabel}</span>
+        <span className="range_label-end">{question.scaleMaxLabel}</span>
       </div>
     </div>
   );

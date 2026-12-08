@@ -1,15 +1,12 @@
 import { NavLink, useNavigate } from "react-router";
 import { useApp } from "../../state/AppContext.jsx";
 
-const SIGNED_IN_LINKS = [
-  { to: "/forms/new", label: "New form" },
-  { to: "/collection", label: "Collection" },
-];
+const SIGNED_IN_LINKS = [{ to: "/forms/new", label: "New form" }];
 
 const linkClass = ({ isActive }) =>
-  `navbar__link${isActive ? " navbar__link--active" : ""}`;
+  `navbar_link${isActive ? " navbar_link-active" : ""}`;
 
-/** Sticky top navigation bar. New form / Collection only show when signed in. */
+/** Sticky top navigation bar. New form only shows when signed in; Collection is always visible. */
 export default function Navbar() {
   const { token, logout } = useApp();
   const navigate = useNavigate();
@@ -21,23 +18,26 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <NavLink to="/" className="navbar__brand">
-        <span className="navbar__logo">
+      <NavLink to="/" className="navbar_brand">
+        <span className="navbar_logo">
           <span className="material-symbols-outlined" aria-hidden="true">
             notes
           </span>
         </span>
         Tickbox
       </NavLink>
-      <nav className="navbar__links" aria-label="Main">
+      <nav className="navbar_links" aria-label="Main">
         {token &&
           SIGNED_IN_LINKS.map(({ to, label }) => (
             <NavLink key={to} to={to} className={linkClass}>
               {label}
             </NavLink>
           ))}
+        <NavLink to="/collection" className={linkClass}>
+          Collection
+        </NavLink>
         {token ? (
-          <button type="button" className="navbar__link" onClick={handleSignOut}>
+          <button type="button" className="navbar_link" onClick={handleSignOut}>
             Sign out
           </button>
         ) : (

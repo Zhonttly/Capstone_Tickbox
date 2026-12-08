@@ -6,10 +6,10 @@ export default function FormHeader({
   onDescriptionChange,
 }) {
   return (
-    <section className="card card--accent form-header">
+    <section className="card card-accent form-header">
       <input
         type="text"
-        className="input input--ghost input--title"
+        className="input input-ghost input-title"
         placeholder="Untitled form"
         aria-label="Form name"
         value={title}
@@ -17,7 +17,7 @@ export default function FormHeader({
       />
       <input
         type="text"
-        className="input input--ghost"
+        className="input input-ghost"
         placeholder="Form description"
         aria-label="Form description"
         value={description}

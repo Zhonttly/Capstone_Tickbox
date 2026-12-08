@@ -15,7 +15,7 @@ function SignInPage() {
             type="button"
             role="tab"
             aria-selected={isSignIn}
-            className={`segmented__item${isSignIn ? " segmented__item--active" : ""}`}
+            className={`segmented_item${isSignIn ? " segmented_item-active" : ""}`}
             onClick={() => setTab("signin")}
           >
             Sign in
@@ -24,7 +24,7 @@ function SignInPage() {
             type="button"
             role="tab"
             aria-selected={!isSignIn}
-            className={`segmented__item${!isSignIn ? " segmented__item--active" : ""}`}
+            className={`segmented_item${!isSignIn ? " segmented_item-active" : ""}`}
             onClick={() => setTab("create")}
           >
             Create account

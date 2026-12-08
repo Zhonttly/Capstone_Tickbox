@@ -9,7 +9,7 @@ export default function ScaleEditor({ question, onChange }) {
     <div className="scale-editor">
       <input
         type="text"
-        className="input input--ghost"
+        className="input input-ghost"
         aria-label="Low end label"
         placeholder="Low label (e.g. Poor)"
         value={question.scaleMinLabel}
@@ -19,7 +19,7 @@ export default function ScaleEditor({ question, onChange }) {
       />
       <input
         type="text"
-        className="input input--ghost"
+        className="input input-ghost"
         aria-label="High end label"
         placeholder="High label (e.g. Great)"
         value={question.scaleMaxLabel}
@@ -32,7 +32,7 @@ export default function ScaleEditor({ question, onChange }) {
         <input
           type="text"
           inputMode="numeric"
-          className={`input${!minOk || rangeError ? " input--invalid" : ""}`}
+          className={`input${!minOk || rangeError ? " input-invalid" : ""}`}
           aria-label="Scale low end number"
           aria-invalid={!minOk || rangeError}
           placeholder="Low end (e.g. 1)"
@@ -40,7 +40,7 @@ export default function ScaleEditor({ question, onChange }) {
           onChange={(e) => onChange(question.id, { scaleMin: e.target.value })}
         />
         {!minOk && (
-          <span className="option-help option-help--error">
+          <span className="option-help option-help-error">
             Enter a whole number
           </span>
         )}
@@ -50,7 +50,7 @@ export default function ScaleEditor({ question, onChange }) {
         <input
           type="text"
           inputMode="numeric"
-          className={`input${!maxOk || rangeError ? " input--invalid" : ""}`}
+          className={`input${!maxOk || rangeError ? " input-invalid" : ""}`}
           aria-label="Scale high end number"
           aria-invalid={!maxOk || rangeError}
           placeholder="High end (e.g. 5)"
@@ -58,12 +58,12 @@ export default function ScaleEditor({ question, onChange }) {
           onChange={(e) => onChange(question.id, { scaleMax: e.target.value })}
         />
         {!maxOk && (
-          <span className="option-help option-help--error">
+          <span className="option-help option-help-error">
             Enter a whole number
           </span>
         )}
         {rangeError && (
-          <span className="option-help option-help--error">
+          <span className="option-help option-help-error">
             High end must be greater than low end
           </span>
         )}

@@ -28,13 +28,13 @@ function RegisterForm() {
 
   return (
     <>
-      <div className="login__heading">
+      <div className="login_heading">
         <h1>Create your account</h1>
         <p className="subtitle">Start building and managing your forms.</p>
       </div>
-      <form className="login__form" onSubmit={handleSubmit}>
+      <form className="login_form" onSubmit={handleSubmit}>
         {error && (
-          <div className="alert--error" role="alert">
+          <div className="alert-error" role="alert">
             {error}
           </div>
         )}
@@ -85,7 +85,7 @@ function RegisterForm() {
         </div>
         <button
           type="submit"
-          className="btn btn--primary btn--block"
+          className="btn btn-primary btn-block"
           disabled={submitting}
         >
           {submitting ? "Creating account…" : "Register"}

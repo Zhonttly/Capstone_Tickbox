@@ -16,10 +16,10 @@ export default function OptionList({ options, onChange }) {
     <div className="option-list">
       {options.map((option, i) => (
         <div className="option-row" key={option.id}>
-          <span className="option-row__index">{i + 1}.</span>
+          <span className="option-row_index">{i + 1}.</span>
           <input
             type="text"
-            className="input input--ghost"
+            className="input input-ghost"
             placeholder={`Option ${i + 1}`}
             aria-label={`Option ${i + 1}`}
             value={option.label}
@@ -35,7 +35,7 @@ export default function OptionList({ options, onChange }) {
           </button>
         </div>
       ))}
-      <button type="button" className="btn btn--dashed btn--sm option-list__add" onClick={addOption}>
+      <button type="button" className="btn btn-dashed btn-sm option-list_add" onClick={addOption}>
         + Add option
       </button>
     </div>

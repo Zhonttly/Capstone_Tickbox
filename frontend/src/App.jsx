@@ -18,8 +18,8 @@ export default function App() {
           <Route path="signin" element={<SignInPage />} />
           <Route path="f/:formId" element={<PublicFormPage />} />
           <Route path="submission" element={<SubmissionPage />} />
+          <Route path="collection" element={<CollectionPage />} />
           <Route element={<RequireAuth />}>
-            <Route path="collection" element={<CollectionPage />} />
             <Route path="forms/new" element={<FormEditorPage />} />
             <Route path="forms/:formId/edit" element={<FormEditorPage />} />
             <Route path="forms/:formId" element={<CreatedFormPage />} />

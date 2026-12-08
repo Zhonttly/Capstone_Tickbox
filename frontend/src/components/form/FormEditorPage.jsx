@@ -221,7 +221,7 @@ export default function FormEditorPage() {
 
   if (loading) {
     return (
-      <main className="page page--editor">
+      <main className="page page-editor">
         <p className="hint">Loading form...</p>
       </main>
     );
@@ -230,7 +230,7 @@ export default function FormEditorPage() {
   // The form could not be loaded (not found, not yours, network)
   if (loadError) {
     return (
-      <main className="page page--editor">
+      <main className="page page-editor">
         <p className="field-error" role="alert">
           {loadError}
         </p>
@@ -254,9 +254,9 @@ export default function FormEditorPage() {
 
   return (
     <>
-      <main className="page page--editor">
+      <main className="page page-editor">
         <div className="editor-grid">
-          <aside className="editor-grid__side">
+          <aside className="editor-grid_side">
             <AddQuestionButton onClick={addQuestion} />
           </aside>
 

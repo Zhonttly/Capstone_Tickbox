@@ -7,10 +7,10 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
   return (
     // tabIndex lets clicks on empty card space focus the card (drives :focus-within highlight)
     <article className="card question-card" tabIndex={-1}>
-      <div className="question-card__header">
+      <div className="question-card_header">
         <input
           type="text"
-          className="input input--ghost"
+          className="input input-ghost"
           placeholder="Untitled question"
           aria-label="Question label"
           value={question.label}
@@ -25,12 +25,12 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
       <QuestionBody question={question} onChange={onChange} />
 
       {QUESTION_TYPE_DESCRIPTIONS[question.type] && (
-        <p className="question-card__description">
+        <p className="question-card_description">
           {QUESTION_TYPE_DESCRIPTIONS[question.type]}
         </p>
       )}
 
-      <div className="question-card__footer">
+      <div className="question-card_footer">
         <label className="checkbox">
           <input
             type="checkbox"
@@ -39,7 +39,7 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
               onChange(question.id, { required: e.target.checked })
             }
           />
-          <span className="checkbox__label">Required</span>
+          <span className="checkbox_label">Required</span>
         </label>
         <button
           type="button"
@@ -53,7 +53,7 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
         </button>
         <button
           type="button"
-          className="icon-btn icon-btn--danger"
+          className="icon-btn icon-btn-danger"
           aria-label="Delete question"
           onClick={() => onDelete(question.id)}
         >

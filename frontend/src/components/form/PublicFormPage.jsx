@@ -97,7 +97,7 @@ export default function PublicFormPage() {
 
   if (loadError) {
     return (
-      <main className="page page--editor">
+      <main className="page page-editor">
         <p className="field-error" role="alert">
           {loadError}
         </p>
@@ -106,16 +106,16 @@ export default function PublicFormPage() {
   }
   if (!form) {
     return (
-      <main className="page page--editor">
+      <main className="page page-editor">
         <p className="hint">Loading form...</p>
       </main>
     );
   }
 
   return (
-    <main className="page page--editor">
+    <main className="page page-editor">
       <form className="form-column stack" onSubmit={handleSubmit} noValidate>
-        <section className="card card--accent form-header">
+        <section className="card card-accent form-header">
           <h2 className="view-title">{form.title || "Untitled form"}</h2>
           {form.description && (
             <p className="view-description">{form.description}</p>
@@ -143,8 +143,8 @@ export default function PublicFormPage() {
           </p>
         )}
 
-        <div className="form-actions form-actions--split">
-          <button type="submit" className="btn btn--primary" disabled={submitting}>
+        <div className="form-actions form-actions-split">
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? "Submitting..." : "Submit"}
           </button>
           <span className="hint">Powered by Tickbox</span>

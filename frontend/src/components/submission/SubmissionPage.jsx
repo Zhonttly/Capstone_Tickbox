@@ -6,14 +6,14 @@ export default function SubmissionPage() {
 
   return (
     <main className="center-page">
-      <section className="card card--accent submission">
-        <div className="submission__body">
-          <div className="submission__icon">
+      <section className="card card-accent submission">
+        <div className="submission_body">
+          <div className="submission_icon">
             <span className="material-symbols-outlined" aria-hidden="true">
               check
             </span>
           </div>
-          {title && <p className="submission__form-name">{title}</p>}
+          {title && <p className="submission_form-name">{title}</p>}
           <h1>Thank you for your response</h1>
           <p className="subtitle">
             Your answers have been submitted. You can close this page now.

@@ -9,10 +9,10 @@ export default function EditorFooter({
 }) {
   return (
     <div className="editor-footer">
-      <div className="editor-footer__inner">
+      <div className="editor-footer_inner">
         <button
           type="button"
-          className="btn btn--outline"
+          className="btn btn-outline"
           onClick={onToggleView}
         >
           {isViewing ? "Edit form" : "View"}
@@ -25,7 +25,7 @@ export default function EditorFooter({
         {!isViewing && (
           <button
             type="button"
-            className="btn btn--primary"
+            className="btn btn-primary"
             onClick={onCreate}
             disabled={submitting}
           >

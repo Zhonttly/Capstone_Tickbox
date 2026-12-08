@@ -39,7 +39,7 @@ export default function CreatedFormPage() {
 
   if (error && !form) {
     return (
-      <main className="page page--editor">
+      <main className="page page-editor">
         <p className="field-error" role="alert">
           {error}
         </p>
@@ -48,7 +48,7 @@ export default function CreatedFormPage() {
   }
   if (!form) {
     return (
-      <main className="page page--editor">
+      <main className="page page-editor">
         <p className="hint">Loading form...</p>
       </main>
     );
@@ -79,11 +79,11 @@ export default function CreatedFormPage() {
   }
 
   return (
-    <main className="page page--editor">
+    <main className="page page-editor">
       <div className="form-column stack">
         <section className="banner live-banner">
           <div>
-            <div className="live-banner__title">
+            <div className="live-banner_title">
               {isPublished ? "Your form is live" : "Your form is a draft"}
             </div>
             <p className="hint">
@@ -92,19 +92,19 @@ export default function CreatedFormPage() {
                 : "Publish the form to let people respond with the link."}
             </p>
           </div>
-          <div className="live-banner__row">
+          <div className="live-banner_row">
             <input
               className="input"
               value={shareUrl}
               readOnly
               aria-label="Form link"
             />
-            <button type="button" className="btn btn--primary" onClick={copyLink}>
+            <button type="button" className="btn btn-primary" onClick={copyLink}>
               {copied ? "Copied!" : "Copy link"}
             </button>
             <button
               type="button"
-              className="btn btn--outline"
+              className="btn btn-outline"
               onClick={togglePublish}
               disabled={busy}
             >
@@ -112,7 +112,7 @@ export default function CreatedFormPage() {
             </button>
             <button
               type="button"
-              className="btn btn--outline"
+              className="btn btn-outline"
               onClick={() => navigate(`/forms/${formId}/edit`)}
             >
               Edit form
@@ -125,7 +125,7 @@ export default function CreatedFormPage() {
           )}
         </section>
 
-        <section className="card card--accent form-header">
+        <section className="card card-accent form-header">
           <h2 className="view-title">{form.title || "Untitled form"}</h2>
           {form.description && (
             <p className="view-description">{form.description}</p>

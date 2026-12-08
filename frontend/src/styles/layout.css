@@ -11,7 +11,7 @@
   background: #ffffff;
   border-bottom: 1px solid #dce8f4;
 }
-.navbar__brand {
+.navbar_brand {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -19,7 +19,7 @@
   color: #14202e;
   text-decoration: none;
 }
-.navbar__logo {
+.navbar_logo {
   display: grid;
   place-items: center;
   width: 32px;
@@ -27,19 +27,19 @@
   background: #bfdcf2;
   border-radius: 10px;
 }
-.navbar__links {
+.navbar_links {
   display: flex;
   align-items: center;
   gap: 20px;
 }
-.navbar__link {
+.navbar_link {
   padding: 2px 0;
   font-size: 0.8125rem;
   line-height: 1.2;
   color: #2d5f93;
   border-bottom: 2px solid transparent;
 }
-button.navbar__link {
+button.navbar_link {
   background: none;
   border-top: 0;
   border-left: 0;
@@ -47,7 +47,7 @@ button.navbar__link {
   font-family: inherit;
   cursor: pointer;
 }
-.navbar__link--active {
+.navbar_link-active {
   color: #14202e;
   font-weight: 500;
   text-decoration: none;
@@ -95,7 +95,7 @@ button.navbar__link {
   gap: 20px;
   align-items: start;
 }
-.editor-grid__side {
+.editor-grid_side {
   position: sticky;
   top: 80px;
 }
@@ -107,10 +107,10 @@ button.navbar__link {
 }
 
 /* App shell */
-.app__main {
+.app_main {
   flex: 1;
 }
-.navbar__logo .material-symbols-outlined {
+.navbar_logo .material-symbols-outlined {
   font-size: 20px;
   color: #14202e;
 }

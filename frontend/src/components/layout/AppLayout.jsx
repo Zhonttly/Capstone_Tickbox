@@ -7,7 +7,7 @@ export default function AppLayout() {
   return (
     <>
       <Navbar />
-      <div className="app__main">
+      <div className="app_main">
         <Outlet />
       </div>
       <Footer />
