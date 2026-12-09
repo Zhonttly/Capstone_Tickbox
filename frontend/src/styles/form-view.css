@@ -197,3 +197,17 @@
 .submission .subtitle {
   max-width: 36ch;
 }
+
+/* Read-only answers (collection responses) */
+.respondent-card-readonly {
+  box-shadow: none;
+  border-color: #dce8f4;
+}
+.respondent-card-readonly .checkbox,
+.respondent-card-readonly .range {
+  cursor: default;
+}
+.respondent-card-readonly :disabled {
+  opacity: 1;
+  color: #14202e;
+}

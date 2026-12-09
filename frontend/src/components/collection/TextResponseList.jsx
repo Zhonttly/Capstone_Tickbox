@@ -3,7 +3,7 @@ import { useState } from "react";
 const PREVIEW_COUNT = 5;
 
 /** Written answers for a text question: first 5, expandable to the full list. */
-export default function TextResponseList({ values }) {
+export default function TextResponseList({ values, noun = "written" }) {
   const [expanded, setExpanded] = useState(false);
 
   if (values.length === 0) {
@@ -26,7 +26,7 @@ export default function TextResponseList({ values }) {
         )}
       </ul>
       <div className="result-card_footer">
-        {values.length} written {values.length === 1 ? "response" : "responses"}
+        {values.length} {noun} {values.length === 1 ? "response" : "responses"}
         {canExpand && (
           <>
             {" · "}

@@ -16,6 +16,7 @@ export default function RespondentQuestion({
   value: controlledValue,
   onChange,
   error = false,
+  readOnly = false,
 }) {
   const { id, label, required, type, options } = question;
   const filled = (options || []).filter((o) => o.label.trim() !== "");
@@ -39,7 +40,7 @@ export default function RespondentQuestion({
     <article
       id={`question-${id}`}
       data-question-id={id}
-      className={`card respondent-card${error ? " respondent-card-error" : ""}`}
+      className={`card respondent-card${error ? " respondent-card-error" : ""}${readOnly ? " respondent-card-readonly" : ""}`}
     >
       <h3 className="respondent-card_title">
         {label || "Untitled question"}
@@ -53,6 +54,7 @@ export default function RespondentQuestion({
               type="radio"
               name={`q-${id}`}
               checked={value === o.id}
+              disabled={readOnly}
               onChange={() => set(o.id)}
             />{" "}
             {o.label}
@@ -65,6 +67,7 @@ export default function RespondentQuestion({
             <input
               type="checkbox"
               checked={selected.includes(o.id)}
+              disabled={readOnly}
               onChange={() => toggle(o.id)}
             />{" "}
             {o.label}
@@ -74,6 +77,7 @@ export default function RespondentQuestion({
       {type === "Dropdown" && (
         <select
           className="select"
+          disabled={readOnly}
           value={value === undefined || value === "" ? "" : String(value)}
           onChange={(e) =>
             set(filled.find((o) => String(o.id) === e.target.value)?.id ?? "")
@@ -94,7 +98,8 @@ export default function RespondentQuestion({
         <textarea
           className="textarea"
           rows={4}
-          placeholder="Your answer"
+          placeholder={readOnly ? "No answer" : "Your answer"}
+          disabled={readOnly}
           value={value ?? ""}
           onChange={(e) => set(e.target.value)}
         />
@@ -104,6 +109,7 @@ export default function RespondentQuestion({
         <input
           type="date"
           className="input"
+          disabled={readOnly}
           value={value ?? ""}
           onChange={(e) => set(e.target.value)}
         />
@@ -114,6 +120,7 @@ export default function RespondentQuestion({
           question={question}
           value={typeof value === "number" ? value : null}
           onChange={set}
+          readOnly={readOnly}
         />
       )}
 
@@ -127,7 +134,7 @@ export default function RespondentQuestion({
 }
 
 /** Slider between the configured bounds, in whole-number steps */
-function ScaleInput({ question, value, onChange }) {
+function ScaleInput({ question, value, onChange, readOnly }) {
   const { min, max, valid } = getScaleRange(question);
 
   if (!valid) return <p className="hint">This scale isn't configured yet.</p>;
@@ -155,6 +162,7 @@ function ScaleInput({ question, value, onChange }) {
         min={min}
         max={max}
         step={1}
+        disabled={readOnly}
         value={current}
         aria-label={question.label || "Scale"}
         onChange={(e) => onChange(parseInt(e.target.value, 10))}

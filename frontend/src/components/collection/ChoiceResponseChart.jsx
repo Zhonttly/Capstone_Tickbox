@@ -65,7 +65,11 @@ export default function ChoiceResponseChart({ items, total }) {
 
   return (
     <>
-      <div className="segmented segmented-inline" role="group" aria-label="Chart style">
+      <div
+        className="segmented segmented-inline"
+        role="group"
+        aria-label="Chart style"
+      >
         <button
           type="button"
           className={`segmented_item${view === "circular" ? " segmented_item-active" : ""}`}
@@ -88,11 +92,7 @@ export default function ChoiceResponseChart({ items, total }) {
 
       {view === "circular" ? (
         <div className="chart-row">
-          <div
-            className="donut"
-            role="img"
-            aria-label={`${total} responses`}
-          >
+          <div className="donut" role="img" aria-label={`${total} responses`}>
             <div
               className="donut_ring"
               style={{ background: donutBackground(items, total) }}
@@ -105,10 +105,7 @@ export default function ChoiceResponseChart({ items, total }) {
           <div className="legend">
             {items.map((item, i) => (
               <div key={item.id} className="legend_row">
-                <span
-                  className="legend_dot"
-                  style={{ background: color(i) }}
-                />
+                <span className="legend_dot" style={{ background: color(i) }} />
                 <span>{item.label}</span>
                 <span className="legend_value">
                   {item.count} · {Math.round(item.pct)}%
@@ -118,7 +115,24 @@ export default function ChoiceResponseChart({ items, total }) {
           </div>
         </div>
       ) : (
-        <p className="hint">Horizontal view coming soon.</p>
+        <div className="hbar-list">
+          {items.map((item, i) => (
+            <div key={item.id} className="hbar">
+              <span className="hbar_label" title={item.label}>
+                {item.label}
+              </span>
+              <div className="hbar_track">
+                <div
+                  className="hbar_fill"
+                  style={{ width: `${item.pct}%`, background: color(i) }}
+                />
+              </div>
+              <span className="hbar_value">
+                {item.count} · {Math.round(item.pct)}%
+              </span>
+            </div>
+          ))}
+        </div>
       )}
     </>
   );

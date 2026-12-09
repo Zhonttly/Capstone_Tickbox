@@ -30,10 +30,13 @@ const TEAMS = [
 
 const RATINGS = [
   ...Array(1).fill(1),
-  ...Array(3).fill(6),
-  ...Array(5).fill(7),
-  ...Array(4).fill(8),
+  ...Array(1).fill(3),
+  ...Array(1).fill(5),
+  ...Array(2).fill(6),
+  ...Array(4).fill(7),
+  ...Array(3).fill(8),
   ...Array(2).fill(9),
+  ...Array(1).fill(10),
 ];
 
 const form1Questions = [
@@ -78,6 +81,61 @@ const form1Questions = [
       { id: 1044, label: "No preference", sort_order: 3 },
     ],
   },
+  {
+    id: 105,
+    label: "Which topics interest you?",
+    question_type: "Checkbox",
+    is_required: false,
+    options: [
+      { id: 1051, label: "Design systems", sort_order: 0 },
+      { id: 1052, label: "Accessibility", sort_order: 1 },
+      { id: 1053, label: "Performance", sort_order: 2 },
+      { id: 1054, label: "Testing", sort_order: 3 },
+    ],
+  },
+  {
+    id: 106,
+    label: "Preferred start date?",
+    question_type: "Calendar",
+    is_required: false,
+    options: [],
+  },
+];
+
+const TOPICS = [
+  ["Design systems", "Accessibility"],
+  ["Performance"],
+  ["Design systems", "Testing"],
+  ["Accessibility", "Performance", "Testing"],
+  ["Design systems"],
+  ["Performance", "Testing"],
+  ["Accessibility"],
+  ["Design systems", "Performance"],
+  ["Testing"],
+  ["Design systems", "Accessibility", "Performance"],
+  ["Performance"],
+  ["Accessibility", "Testing"],
+  ["Design systems"],
+  ["Performance", "Testing"],
+  ["Accessibility", "Performance"],
+];
+
+const START_DATES = [
+  "2027-01-12",
+  "2027-01-05",
+  "2027-01-19",
+  "2027-02-02",
+  "2027-01-05",
+  "2027-01-26",
+  "2027-02-09",
+  "2027-01-12",
+  "2027-02-16",
+  "2027-01-19",
+  "2027-03-02",
+  "2027-01-05",
+  "2027-02-23",
+  "2027-01-12",
+  "2027-03-09",
 ];
 
 const FORMATS = [
@@ -87,13 +145,35 @@ const FORMATS = [
   ...Array(2).fill("No preference"),
 ];
 
+// Deliberately out of order so the date sort is visible
+const SUBMITTED_AT = [
+  "2026-11-04T14:20:00Z",
+  "2026-10-28T09:05:00Z",
+  "2026-11-06T16:45:00Z",
+  "2026-10-30T11:30:00Z",
+  "2026-11-01T08:15:00Z",
+  "2026-11-07T13:00:00Z",
+  "2026-10-27T17:40:00Z",
+  "2026-11-03T10:10:00Z",
+  "2026-11-05T15:25:00Z",
+  "2026-10-29T12:50:00Z",
+  "2026-11-02T09:35:00Z",
+  "2026-11-08T08:00:00Z",
+  "2026-10-31T18:20:00Z",
+  "2026-11-06T07:45:00Z",
+  "2026-11-01T19:05:00Z",
+];
+
 const form1Responses = NAMES.map((name, i) => ({
   id: 1000 + i,
+  submitted_at: SUBMITTED_AT[i], // TEMP: the real API supplies this field
   answers: {
     101: name,
     102: TEAMS[i],
     103: RATINGS[i],
     104: FORMATS[i],
+    105: TOPICS[i],
+    106: START_DATES[i],
   },
 }));
 
