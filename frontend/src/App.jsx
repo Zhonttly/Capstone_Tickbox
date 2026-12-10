@@ -5,7 +5,7 @@ import SignInPage from "./pages/auth/SignInPage.jsx";
 import FormEditorPage from "./pages/editor/FormEditorPage.jsx";
 import CreatedFormPage from "./pages/created-form/CreatedFormPage.jsx";
 import PublicFormPage from "./pages/public-form/PublicFormPage.jsx";
-import CollectionPage from "./collection/CollectionPage.jsx";
+import CollectionPage from "./components/collection/CollectionPage.jsx";
 import SubmissionPage from "./pages/submission/SubmissionPage.jsx";
 import Error404 from "./pages/not-found/Error404.jsx";
 

@@ -1,4 +1,3 @@
 ﻿/* Entry Point (global styles only; component styles live beside their components): imports must stay first. */
-@import "./tokens.css";
 @import "./base.css";
 @import "./components.css";

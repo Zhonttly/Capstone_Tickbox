@@ -101,7 +101,7 @@
   text-align: right;
 }
 
-/* Horizontal Bars: width and color are set inline on .hbar_fill */
+/* Horizontal Bars: width and color are set inline*/
 .hbar-list {
   display: flex;
   flex-direction: column;
