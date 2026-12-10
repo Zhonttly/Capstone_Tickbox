@@ -1,0 +1,75 @@
+/* Grids */
+.editor-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
+  gap: 20px;
+  align-items: start;
+}
+.editor-grid_side {
+  position: sticky;
+  top: 80px;
+}
+
+.page-editor .editor-grid {
+  flex: 1;
+}
+
+/* Center: Header and Question Cards */
+.editor-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  align-self: stretch;
+}
+
+
+/* Action Bar: full width, pinned to the viewport bottom, uses a shadow instead of a border */
+.editor-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background: #ffffff;
+  box-shadow: 0 -4px 12px rgba(20, 32, 46, 0.08);
+}
+.editor-footer_inner {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+
+/* Right: Design Panel */
+.design-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.design-panel_group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.design-panel_label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #14202e;
+}
+.design-panel_label span {
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+
+@media (max-width: 1024px) {
+  .editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-grid_side {
+    position: static;
+  }
+}

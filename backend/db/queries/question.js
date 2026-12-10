@@ -87,7 +87,9 @@ export async function getNextQuestionSortOrder(formId) {
   const {
     rows: [row],
   } = await db.query(
-    `SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM question WHERE form_id = $1`,
+    `SELECT COALESCE(MAX(sort_order), 0) + 1 AS next 
+     FROM question 
+     WHERE form_id = $1`,
     [formId],
   );
   return row.next;
@@ -97,7 +99,9 @@ export async function getNextQuestionSortOrder(formId) {
 export async function reorderQuestions(formId, orderedIds, userId) {
   const sql = `
   UPDATE question q
-  SET sort_order = o.pos, updated_at = NOW(), updated_by = $3
+  SET sort_order = o.pos, 
+      updated_at = NOW(), 
+      updated_by = $3
   FROM unnest($2::int[]) WITH ORDINALITY AS o(id, pos)
   WHERE q.id = o.id AND q.form_id = $1
   `;
@@ -105,7 +109,8 @@ export async function reorderQuestions(formId, orderedIds, userId) {
 }
 
 const QUESTION_WITH_OPTIONS = `
-  SELECT q.*, l.title AS question_type,
+  SELECT q.*, 
+         l.title AS question_type,
     COALESCE(
       (SELECT json_agg(json_build_object('id', qo.id, 'label', qo.label, 'sort_order', qo.sort_order)
                        ORDER BY qo.sort_order, qo.id)
@@ -118,7 +123,8 @@ const QUESTION_WITH_OPTIONS = `
 // A question (with nested options) along with the id of the user who owns its form
 export async function getQuestionWithOwner(id) {
   const sql = `
-  SELECT x.*, f.owner_user_id
+  SELECT x.*, 
+         f.owner_user_id
   FROM (${QUESTION_WITH_OPTIONS} WHERE q.id = $1) x
   JOIN form f ON f.id = x.form_id
   `;
@@ -144,9 +150,15 @@ export async function updateQuestion(
 ) {
   const sql = `
   UPDATE question
-  SET question_type_id = $2, label = $3, is_required = $4,
-      scale_min = $5, scale_max = $6, low_label = $7, high_label = $8,
-      updated_at = NOW(), updated_by = $9
+  SET question_type_id = $2, 
+      label = $3, 
+      is_required = $4,
+      scale_min = $5, 
+      scale_max = $6, 
+      low_label = $7, 
+      high_label = $8,
+      updated_at = NOW(), 
+      updated_by = $9
   WHERE id = $1
   `;
   await db.query(sql, [

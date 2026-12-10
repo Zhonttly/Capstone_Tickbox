@@ -60,33 +60,52 @@ export async function getFormResults(formId) {
   const {
     rows: [{ count }],
   } = await db.query(
-    `SELECT COUNT(*)::int AS count FROM response WHERE form_id = $1`,
+    `SELECT COUNT(*)::int AS count 
+     FROM response 
+     WHERE form_id = $1`,
     [formId],
   );
 
   const { rows: questions } = await db.query(
-    `SELECT q.id, q.label, q.sort_order, l.title AS question_type
-     FROM question q JOIN lookup l ON l.id = q.question_type_id
-     WHERE q.form_id = $1 ORDER BY q.sort_order, q.id`,
+    `SELECT 
+        q.id, 
+        q.label, 
+        q.sort_order, 
+        l.title AS question_type
+     FROM question q 
+     JOIN lookup l ON l.id = q.question_type_id
+     WHERE q.form_id = $1 
+     ORDER BY q.sort_order, q.id`,
     [formId],
   );
 
   const { rows: optionCounts } = await db.query(
-    `SELECT qo.question_id, qo.id, qo.label, COUNT(ao.answer_id)::int AS count
+    `SELECT 
+        qo.question_id, 
+        qo.id, qo.label, 
+        COUNT(ao.answer_id)::int AS count
      FROM question_option qo
-     JOIN question q ON q.id = qo.question_id AND q.form_id = $1
+     JOIN question q ON q.id = qo.question_id 
+                     AND q.form_id = $1
      LEFT JOIN answer_option ao ON ao.option_id = qo.id
-     GROUP BY qo.id ORDER BY qo.sort_order, qo.id`,
+     GROUP BY qo.id 
+     ORDER BY qo.sort_order, qo.id`,
     [formId],
   );
 
   const { rows: answers } = await db.query(
-    `SELECT a.question_id, a.text_value, a.number_value, a.date_value
-     FROM answer a JOIN response r ON r.id = a.response_id
-     WHERE r.form_id = $1 ORDER BY r.submitted_at, a.id`,
+    `SELECT 
+        a.question_id, 
+        a.text_value, a.number_value, 
+        a.date_value
+     FROM answer a 
+     JOIN response r ON r.id = a.response_id
+     WHERE r.form_id = $1 
+     ORDER BY r.submitted_at, a.id`,
     [formId],
   );
 
+  //
   const results = questions.map((q) => {
     const own = answers.filter((a) => a.question_id === q.id);
     const result = {
@@ -136,12 +155,17 @@ export async function getFormResults(formId) {
   return { total_responses: count, questions: results };
 }
 
-// Creates a response with its answers in one transaction.
-// Each answer: { question_id, text?, number?, date?, option_ids? } (already validated)
+// Creates a response with its answers in one call
 export async function createResponseWithAnswers(formId, answers) {
   const responseId = await withTransaction(async () => {
     const response = await createResponse(formId);
-    for (const { question_id, text, number, date, option_ids = [] } of answers) {
+    for (const {
+      question_id,
+      text,
+      number,
+      date,
+      option_ids = [],
+    } of answers) {
       const answer = await createAnswer(response.id, question_id, {
         text,
         number,

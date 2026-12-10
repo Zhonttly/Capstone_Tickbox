@@ -35,7 +35,10 @@ export async function getLookup(category, title) {
   const {
     rows: [lookup],
   } = await db.query(
-    `SELECT * FROM lookup WHERE category = $1 AND LOWER(title) = LOWER($2)`,
+    `SELECT * 
+     FROM lookup 
+     WHERE category = $1 
+       AND LOWER(title) = LOWER($2)`,
     [category, title],
   );
   return lookup;

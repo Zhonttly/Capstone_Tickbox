@@ -1,10 +1,4 @@
-/* Entry point: imports must stay first. */
+﻿/* Entry Point (global styles only; component styles live beside their components): imports must stay first. */
 @import "./tokens.css";
 @import "./base.css";
-@import "./layout.css";
 @import "./components.css";
-@import "./form-editor.css";
-@import "./form-view.css";
-@import "./collection.css";
-@import "./auth.css";
-@import "./responsive.css";

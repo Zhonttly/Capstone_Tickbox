@@ -1,0 +1,64 @@
+/* Shared Form Page Styles (editor, created form and respondent form) */
+
+.app_main:has(.page-editor) {
+  display: flex;
+  flex-direction: column;
+}
+.page-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.form-header .input-ghost + .input-ghost {
+  font-size: 0.9375rem;
+  color: #6b7885;
+}
+
+.live-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.live-banner_title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #14202e;
+}
+.live-banner_row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.live-banner_row .input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.view-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #14202e;
+  line-height: 1.2;
+}
+.view-description {
+  font-size: 0.875rem;
+  color: #6b7885;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.form-actions-split {
+  justify-content: space-between;
+  align-items: center;
+}

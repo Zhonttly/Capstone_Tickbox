@@ -1,4 +1,4 @@
-/** Page footer (scrolls with the page, not sticky) */
+// Page footer (scrolls with the page, not sticky)
 export default function Footer() {
   return (
     <footer className="footer">
