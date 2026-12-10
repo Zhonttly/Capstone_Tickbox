@@ -82,17 +82,17 @@ Most tables carry audit columns (`active`, `created_at/by`, `updated_at/by`). Ca
 ```
 Capstone_Tickbox/
 ├── backend/
+│   ├── __tests__/    # Vitest
 │   ├── api/          # Route handlers
 │   ├── db/           # Schema, seed, queries
 │   ├── middleware/   # Auth and request checks
 │   ├── utils/        # JWT helpers
-│   ├── __tests__/    # Vitest + Supertest
 │   ├── app.js        # Express app
 │   └── server.js     # Entry point
 └── frontend/src/
     ├── api/          # API client
     ├── state/        # Auth context
-    ├── components/   # layout, form, question, collection (dashboard and charts)
+    ├── components/   # layout, form, question, collection
     ├── pages/        # Route-level pages
     ├── styles/       # Global CSS
     ├── App.jsx       # Routes
