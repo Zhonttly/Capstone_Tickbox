@@ -3,22 +3,6 @@ import withTransaction from "#db/transaction";
 import { createAnswer } from "#db/queries/answer";
 import { createAnswerOption } from "#db/queries/answer_option";
 
-// Create a new response
-export async function createResponse(formId) {
-  const sql = `
-  INSERT INTO response
-    (form_id, submitted_at)
-  VALUES
-    ($1, NOW())
-  RETURNING *
-  `;
-
-  const {
-    rows: [response],
-  } = await db.query(sql, [formId]);
-  return response;
-}
-
 const RESPONSE_SELECT = `
   SELECT r.id, r.form_id, r.submitted_at,
     COALESCE(
@@ -36,6 +20,22 @@ const RESPONSE_SELECT = `
       '[]'::json) AS answers
   FROM response r
 `;
+
+// Create a new response
+export async function createResponse(formId) {
+  const sql = `
+  INSERT INTO response
+    (form_id, submitted_at)
+  VALUES
+    ($1, NOW())
+  RETURNING *
+  `;
+
+  const {
+    rows: [response],
+  } = await db.query(sql, [formId]);
+  return response;
+}
 
 export async function getResponsesByForm(formId) {
   const { rows } = await db.query(
@@ -96,7 +96,8 @@ export async function getFormResults(formId) {
   const { rows: answers } = await db.query(
     `SELECT 
         a.question_id, 
-        a.text_value, a.number_value, 
+        a.text_value, 
+        a.number_value, 
         a.date_value
      FROM answer a 
      JOIN response r ON r.id = a.response_id
