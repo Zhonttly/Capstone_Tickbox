@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import RespondentQuestion from "../../components/question/respondent/RespondentQuestion.jsx";
-import { fromApiQuestion } from "../../components/question/questionApi.js";
+import RespondentQuestion from "../../question/respondent/RespondentQuestion.jsx";
+import { fromApiQuestion } from "../../question/questionApi.js";
 import { respondentValue } from "../collectionApi.js";
 import "./ResponseList.css";
 
