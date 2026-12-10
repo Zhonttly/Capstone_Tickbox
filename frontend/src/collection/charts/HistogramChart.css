@@ -1,0 +1,74 @@
+/* Histogram: --h is set inline on each bar */
+.histogram-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.histogram-scroll {
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.histogram,
+.histogram_axis {
+  display: flex;
+  gap: 4px;
+  min-width: min-content;
+}
+.histogram {
+  align-items: flex-end;
+  height: 180px;
+  padding-top: 18px;
+  box-sizing: border-box;
+  border-bottom: 1px solid #dce8f4;
+}
+.histogram_bar {
+  flex: 1 0 22px;
+  height: max(calc(var(--h) * 100%), 4px);
+  background: #5b9fdc;
+  border-radius: 6px 6px 0 0;
+  animation: histogram-grow 0.5s ease-out;
+  position: relative;
+}
+.histogram_count {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  padding-bottom: 2px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+@keyframes histogram-grow {
+  from {
+    height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .histogram_bar {
+    animation: none;
+  }
+}
+.histogram_axis {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+.histogram_axis > * {
+  flex: 1 0 22px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.histogram_meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: #6b7885;
+}
+
+@media (max-width: 480px) {
+  .histogram,
+  .histogram_axis {
+    gap: 2px;
+  }
+}

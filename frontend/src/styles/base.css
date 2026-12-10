@@ -14,15 +14,29 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   margin: 0;
   color: #14202e;
   line-height: 1.2;
 }
-h1 { font-size: 1.5rem; font-weight: 700; }
-h2 { font-size: 1.125rem; font-weight: 600; }
-h3 { font-size: 0.9375rem; font-weight: 600; }
-p { margin: 0; }
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+p {
+  margin: 0;
+}
 
 a {
   color: #2d5f93;
@@ -30,7 +44,10 @@ a {
   text-underline-offset: 3px;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -56,10 +73,22 @@ button, input, select, textarea {
   font-size: 0.75rem;
 }
 
-.stack { display: flex; flex-direction: column; gap: 16px; }
-.row { display: flex; align-items: center; gap: 8px; }
-.row--between { justify-content: space-between; }
-.spacer { flex: 1; }
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row-between {
+  justify-content: space-between;
+}
+.spacer {
+  flex: 1;
+}
 
 .sr-only {
   position: absolute;
@@ -73,7 +102,7 @@ button, input, select, textarea {
   border: 0;
 }
 
-/* Gradient headings (404, brand) */
+/* Gradient Headings (404, brand) */
 .gradient-title {
   background: linear-gradient(90deg, #2f72b8, #14202e);
   -webkit-background-clip: text;
@@ -81,5 +110,9 @@ button, input, select, textarea {
   color: transparent;
   font-weight: 700;
 }
-.gradient-title--md { font-size: 2rem; }
-.gradient-title--lg { font-size: 3rem; }
+.gradient-title-md {
+  font-size: 2rem;
+}
+.gradient-title-lg {
+  font-size: 3rem;
+}
