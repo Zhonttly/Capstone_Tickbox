@@ -1,5 +1,5 @@
 :root {
-  /* Surfaces (overridable per form via the Design panel) */
+  /* Surfaces: overridable per form via the Design panel */
   --c-bg: #ffffff;
   --c-surface: #ffffff;
 
@@ -16,19 +16,19 @@
   --c-muted: #6b7885;
   --c-link: #2d5f93;
 
-  /* Lines / status */
+  /* Lines and Status */
   --c-border: #dce8f4;
   --c-border-strong: #b9d3ea;
   --c-danger: #d64545;
 
-  /* Design swatches */
+  /* Design Swatches */
   --sw-white: #ffffff;
   --sw-blue: #e3eefa;
   --sw-green: #dff2e3;
   --sw-lavender: #ebe6f7;
   --sw-peach: #fbe6da;
 
-  /* Chart series */
+  /* Chart Series */
   --chart-1: #2f72b8;
   --chart-2: #5b9fdc;
   --chart-3: #9cc5ec;

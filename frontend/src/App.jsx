@@ -1,13 +1,13 @@
-import { Navigate, Route, Routes } from "react-router";
+﻿import { Navigate, Route, Routes } from "react-router";
 import AppLayout from "./components/layout/AppLayout.jsx";
 import RequireAuth from "./components/layout/RequireAuth.jsx";
-import SignInPage from "./components/login/SignInPage.jsx";
-import FormEditorPage from "./components/form/FormEditorPage.jsx";
-import CreatedFormPage from "./components/form/CreatedFormPage.jsx";
-import PublicFormPage from "./components/form/PublicFormPage.jsx";
-import CollectionPage from "./components/collection/CollectionPage.jsx";
-import SubmissionPage from "./components/submission/SubmissionPage.jsx";
-import Error404 from "./Error404.jsx";
+import SignInPage from "./pages/auth/SignInPage.jsx";
+import FormEditorPage from "./pages/editor/FormEditorPage.jsx";
+import CreatedFormPage from "./pages/created-form/CreatedFormPage.jsx";
+import PublicFormPage from "./pages/public-form/PublicFormPage.jsx";
+import CollectionPage from "./collection/CollectionPage.jsx";
+import SubmissionPage from "./pages/submission/SubmissionPage.jsx";
+import Error404 from "./pages/not-found/Error404.jsx";
 
 export default function App() {
   return (
@@ -18,8 +18,8 @@ export default function App() {
           <Route path="signin" element={<SignInPage />} />
           <Route path="f/:formId" element={<PublicFormPage />} />
           <Route path="submission" element={<SubmissionPage />} />
-          <Route path="collection" element={<CollectionPage />} />
           <Route element={<RequireAuth />}>
+            <Route path="collection" element={<CollectionPage />} />
             <Route path="forms/new" element={<FormEditorPage />} />
             <Route path="forms/:formId/edit" element={<FormEditorPage />} />
             <Route path="forms/:formId" element={<CreatedFormPage />} />
@@ -30,3 +30,4 @@ export default function App() {
     </div>
   );
 }
+

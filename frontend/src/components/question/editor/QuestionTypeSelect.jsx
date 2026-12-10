@@ -1,6 +1,6 @@
-import { QUESTION_TYPES } from "./questionTypes.js";
+import { QUESTION_TYPES } from "../questionTypes.js";
 
-/** Question type dropdown */
+// Question type dropdown
 export default function QuestionTypeSelect({ value, onChange }) {
   return (
     <select

@@ -102,7 +102,7 @@ textarea {
   border: 0;
 }
 
-/* Gradient headings (404, brand) */
+/* Gradient Headings (404, brand) */
 .gradient-title {
   background: linear-gradient(90deg, #2f72b8, #14202e);
   -webkit-background-clip: text;

@@ -1,8 +1,9 @@
 import { useState } from "react";
+import "./TextResponseList.css";
 
 const PREVIEW_COUNT = 5;
 
-/** Written answers for a text question: first 5, expandable to the full list. */
+// Written answers for a text question: first 5, expandable to the full list.
 export default function TextResponseList({ values, noun = "written" }) {
   const [expanded, setExpanded] = useState(false);
 

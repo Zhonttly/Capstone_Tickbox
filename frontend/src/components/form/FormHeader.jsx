@@ -1,4 +1,6 @@
-/** Form name and description inputs */
+import "./form.css";
+
+// Form name and description inputs
 export default function FormHeader({
   title,
   description,

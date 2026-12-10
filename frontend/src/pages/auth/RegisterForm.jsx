@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useApp } from "../../state/AppContext.jsx";
 
-/** Create account form */
+// Create account form
 function RegisterForm() {
   const { register } = useApp();
   const navigate = useNavigate();

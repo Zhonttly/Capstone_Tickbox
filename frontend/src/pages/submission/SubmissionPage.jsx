@@ -1,6 +1,7 @@
 import { useLocation } from "react-router";
+import "./SubmissionPage.css";
 
-/** Thank-you landing shown after a form is submitted (title is optional, e.g. on a direct visit) */
+// Thank-you landing shown after a form is submitted (title is optional, e.g. on a direct visit)
 export default function SubmissionPage() {
   const title = useLocation().state?.title;
 

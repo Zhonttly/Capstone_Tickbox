@@ -1,16 +1,8 @@
 import { useState } from "react";
-import { getScaleRange } from "./questionTypes.js";
+import { getScaleRange } from "../questionTypes.js";
+import "./RespondentQuestion.css";
 
-/**
- * Respondent-style rendering of one question.
- *
- * Controlled when `onChange` is given (the public form page): `value` is
- *   Multiple Choice / Dropdown -> option id (or "")
- *   Checkbox                   -> array of option ids
- *   Text Input / Calendar      -> string
- *   Scale                      -> number (or null)
- * Without `onChange` (editor preview) it keeps its own throwaway state.
- */
+// Respondent-style rendering of one question.
 export default function RespondentQuestion({
   question,
   value: controlledValue,
@@ -42,11 +34,18 @@ export default function RespondentQuestion({
       data-question-id={id}
       className={`card respondent-card${error ? " respondent-card-error" : ""}${readOnly ? " respondent-card-readonly" : ""}`}
     >
+      {/* Question Title */}
       <h3 className="respondent-card_title">
         {label || "Untitled question"}
-        {required && <span className="required-mark" aria-label="required"> *</span>}
+        {required && (
+          <span className="required-mark" aria-label="required">
+            {" "}
+            *
+          </span>
+        )}
       </h3>
 
+      {/* Answer Input By Question Type */}
       {type === "Multiple Choice" &&
         filled.map((o) => (
           <label key={o.id} className="checkbox">
@@ -124,6 +123,7 @@ export default function RespondentQuestion({
         />
       )}
 
+      {/* Required Error */}
       {error && (
         <p className="field-error" role="alert">
           This question is required.
@@ -133,7 +133,7 @@ export default function RespondentQuestion({
   );
 }
 
-/** Slider between the configured bounds, in whole-number steps */
+// Slider between the configured bounds, in whole-number steps
 function ScaleInput({ question, value, onChange, readOnly }) {
   const { min, max, valid } = getScaleRange(question);
 
@@ -178,7 +178,11 @@ function ScaleInput({ question, value, onChange, readOnly }) {
       </div>
       <div className="range_numbers" aria-hidden="true">
         {[min, (min + max) / 2, max].map((n, i) => (
-          <strong key={i} className="range_number" style={{ "--pos": (n - min) / span }}>
+          <strong
+            key={i}
+            className="range_number"
+            style={{ "--pos": (n - min) / span }}
+          >
             {n}
           </strong>
         ))}

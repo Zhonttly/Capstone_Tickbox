@@ -1,4 +1,4 @@
-/** Preview of a free-text answer field */
+// Preview of a free-text answer field
 export default function TextInputPreview() {
   return (
     <input

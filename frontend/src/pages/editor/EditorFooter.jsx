@@ -1,4 +1,4 @@
-/** Editor action bar. In view mode the View button becomes "Edit form" and the submit button is hidden. */
+// Editor action bar. In view mode the View button becomes "Edit form" and the submit button is hidden.
 export default function EditorFooter({
   isViewing = false,
   onToggleView,

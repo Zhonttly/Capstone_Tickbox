@@ -1,8 +1,9 @@
 import { useState } from "react";
 import LoginForm from "./LoginForm.jsx";
 import RegisterForm from "./RegisterForm.jsx";
+import "./auth.css";
 
-/** Sign in / Create account page: toggles between the two forms */
+// Sign in / Create account page: toggles between the two forms
 function SignInPage() {
   const [tab, setTab] = useState("signin");
   const isSignIn = tab === "signin";

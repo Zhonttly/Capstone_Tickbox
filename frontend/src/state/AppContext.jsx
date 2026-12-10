@@ -11,7 +11,7 @@ export function AppProvider({ children }) {
   const [token, setToken] = useState(null);
   const [user, setUser] = useState(null);
 
-  // Login the user
+  // Log in the user
   async function login(email, password) {
     const token = await authenticate("login", { email, password });
     setToken(token);

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../../api/client.js";
-import RespondentQuestion from "./question/RespondentQuestion.jsx";
-import { fromApiQuestion } from "./question/questionApi.js";
+import RespondentQuestion from "../../components/question/respondent/RespondentQuestion.jsx";
+import { fromApiQuestion } from "../../components/question/questionApi.js";
+import "../../components/form/form.css";
 
-/** Whether the respondent has given an answer to the question */
+// Whether the respondent has given an answer to the question
 function isAnswered(question, value) {
   switch (question.type) {
     case "Multiple Choice":
@@ -23,7 +24,7 @@ function isAnswered(question, value) {
   }
 }
 
-/** Public respondent page (/f/:formId): loads a published form and submits answers */
+// Public respondent page (/f/:formId): loads a published form and submits answers
 export default function PublicFormPage() {
   const { formId } = useParams();
   const navigate = useNavigate();
@@ -115,6 +116,7 @@ export default function PublicFormPage() {
   return (
     <main className="page page-editor">
       <form className="form-column stack" onSubmit={handleSubmit} noValidate>
+        {/* Form Title And Description */}
         <section className="card card-accent form-header">
           <h2 className="view-title">{form.title || "Untitled form"}</h2>
           {form.description && (
@@ -122,6 +124,7 @@ export default function PublicFormPage() {
           )}
         </section>
 
+        {/* Questions */}
         {questions.map((q) => (
           <RespondentQuestion
             key={q.id}
@@ -132,6 +135,7 @@ export default function PublicFormPage() {
           />
         ))}
 
+        {/* Validation And Submit Errors */}
         {invalidIds.length > 0 && (
           <p className="field-error" role="alert">
             Please answer the highlighted required questions.
@@ -143,6 +147,7 @@ export default function PublicFormPage() {
           </p>
         )}
 
+        {/* Submit Button */}
         <div className="form-actions form-actions-split">
           <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? "Submitting..." : "Submit"}

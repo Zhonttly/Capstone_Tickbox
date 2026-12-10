@@ -1,6 +1,7 @@
 import QuestionCard from "./QuestionCard.jsx";
+import "./QuestionEditor.css";
 
-/** Ordered list of question cards */
+// Ordered list of question cards
 export default function QuestionList({
   questions,
   onChange,

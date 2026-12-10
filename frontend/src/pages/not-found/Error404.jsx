@@ -1,6 +1,7 @@
 import { Link } from "react-router";
+import "../auth/auth.css";
 
-/** Error page for when user tries to access a page that is not found */
+// Error page shown when a user visits a page that is not found
 export default function Error404() {
   return (
     <main className="center-page">

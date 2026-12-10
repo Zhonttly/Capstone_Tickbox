@@ -1,10 +1,10 @@
-import { OPTION_TYPES } from "./questionTypes.js";
+import { OPTION_TYPES } from "../questionTypes.js";
 import OptionList from "./OptionList.jsx";
-import TextInputPreview from "../TextInputPreview.jsx";
+import TextInputPreview from "./TextInputPreview.jsx";
 import CalendarPreview from "./CalendarPreview.jsx";
 import ScaleEditor from "./ScaleEditor.jsx";
 
-/** Type-specific body of a question card */
+// Type-specific body of a question card
 export default function QuestionBody({ question, onChange }) {
   if (OPTION_TYPES.includes(question.type)) {
     return (

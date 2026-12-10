@@ -1,12 +1,14 @@
 import QuestionTypeSelect from "./QuestionTypeSelect.jsx";
 import QuestionBody from "./QuestionBody.jsx";
-import { QUESTION_TYPE_DESCRIPTIONS } from "./questionTypes.js";
+import { QUESTION_TYPE_DESCRIPTIONS } from "../questionTypes.js";
+import "./QuestionEditor.css";
 
-/** A single question: label, type dropdown, and action footer */
+// A single question: label, type dropdown, and action footer
 export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
   return (
     // tabIndex lets clicks on empty card space focus the card (drives :focus-within highlight)
     <article className="card question-card" tabIndex={-1}>
+      {/* Question Header */}
       <div className="question-card_header">
         <input
           type="text"
@@ -22,14 +24,17 @@ export default function QuestionCard({ question, onChange, onDelete, onCopy }) {
         />
       </div>
 
+      {/* Question Body */}
       <QuestionBody question={question} onChange={onChange} />
 
+      {/* Question Type Description */}
       {QUESTION_TYPE_DESCRIPTIONS[question.type] && (
         <p className="question-card_description">
           {QUESTION_TYPE_DESCRIPTIONS[question.type]}
         </p>
       )}
 
+      {/* Question Footer */}
       <div className="question-card_footer">
         <label className="checkbox">
           <input

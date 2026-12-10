@@ -1,4 +1,4 @@
-/** Editable, numbered list of options (Multiple Choice / Dropdown / Checkbox) */
+// Editable, numbered list of options (Multiple Choice / Dropdown / Checkbox)
 export default function OptionList({ options, onChange }) {
   function updateOption(id, label) {
     onChange(options.map((o) => (o.id === id ? { ...o, label } : o)));

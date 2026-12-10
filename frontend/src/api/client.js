@@ -1,8 +1,6 @@
-/**
- * Fetch wrapper for the backend (proxied under /api by Vite).
- * Adds the Bearer token, JSON-encodes bodies, parses JSON or plain-text
- * responses, and throws Error(<server message>) on a non-ok status.
- */
+// Fetch wrapper for the backend (proxied under /api by Vite).
+// Adds the Bearer token, JSON-encodes bodies, parses JSON or plain-text
+// responses, and throws Error(<server message>) on a non-ok status.
 export async function apiFetch(path, { token, method = "GET", body } = {}) {
   const headers = {};
   if (token) headers.Authorization = `Bearer ${token}`;

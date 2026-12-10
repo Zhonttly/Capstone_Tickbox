@@ -2,21 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../../api/client.js";
 import { useApp } from "../../state/AppContext.jsx";
-import FormHeader from "./FormHeader.jsx";
-import AddQuestionButton from "./question/AddQuestionButton.jsx";
-import QuestionList from "./question/QuestionList.jsx";
+import FormHeader from "../../components/form/FormHeader.jsx";
+import AddQuestionButton from "../../components/question/editor/AddQuestionButton.jsx";
+import QuestionList from "../../components/question/editor/QuestionList.jsx";
 import EditorFooter from "./EditorFooter.jsx";
-import FormView from "./FormView.jsx";
-import { OPTION_TYPES } from "./question/questionTypes.js";
+import FormView from "../../components/form/FormView.jsx";
+import { OPTION_TYPES } from "../../components/question/questionTypes.js";
 import {
   filledOptions,
   fromApiQuestion,
   isLocalId,
   toApiQuestion,
   validateForm,
-} from "./question/questionApi.js";
+} from "../../components/question/questionApi.js";
+import "../../components/form/form.css";
+import "./editor.css";
 
-/** Form editor page: creates a new form, or edits an existing one (/forms/:formId/edit) */
+// Form editor page: creates a new form, or edits an existing one (/forms/:formId/edit)
 export default function FormEditorPage() {
   const navigate = useNavigate();
   const { formId } = useParams();
@@ -31,7 +33,7 @@ export default function FormEditorPage() {
   const [loadError, setLoadError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  // Questions as last loaded from the server, used to diff on save
+  // Questions as last loaded from the server
   const saved = useRef([]);
 
   useEffect(() => {
@@ -238,6 +240,7 @@ export default function FormEditorPage() {
     );
   }
 
+  // Read-only preview mode
   if (isViewing) {
     return (
       <>
@@ -256,10 +259,12 @@ export default function FormEditorPage() {
     <>
       <main className="page page-editor">
         <div className="editor-grid">
+          {/* Editor Sidebar */}
           <aside className="editor-grid_side">
             <AddQuestionButton onClick={addQuestion} />
           </aside>
 
+          {/* Form Header And Questions */}
           <div className="editor-main">
             <FormHeader
               title={title}
@@ -276,6 +281,7 @@ export default function FormEditorPage() {
           </div>
         </div>
       </main>
+      {/* Editor Action Bar */}
       <EditorFooter
         isViewing={false}
         onToggleView={() => setIsViewing(true)}

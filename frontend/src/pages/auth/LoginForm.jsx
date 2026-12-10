@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { useApp } from "../../state/AppContext.jsx";
 
-/** Sign in form */
+// Sign in form
 function LoginForm() {
   const { login } = useApp();
   const navigate = useNavigate();

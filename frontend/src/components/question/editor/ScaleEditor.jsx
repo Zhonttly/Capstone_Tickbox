@@ -1,6 +1,6 @@
-import { getScaleRange } from "./questionTypes.js";
+import { getScaleRange } from "../questionTypes.js";
 
-/** Editor body for Scale questions: numeric bounds and end labels */
+// Editor body for Scale questions: numeric bounds and end labels
 export default function ScaleEditor({ question, onChange }) {
   const { minOk, maxOk, valid } = getScaleRange(question);
   const rangeError = minOk && maxOk && !valid;

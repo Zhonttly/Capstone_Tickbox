@@ -1,6 +1,7 @@
 import { useState } from "react";
+import "./ChoiceResponseChart.css";
 
-// Blues from the design tokens (--chart-1..3), extended for questions with more options
+// Blues from the design tokens (--chart-1..3). Up to 6 unique colors for now
 const COLORS = [
   "#2f72b8",
   "#5b9fdc",
@@ -11,8 +12,10 @@ const COLORS = [
 ];
 const EMPTY_COLOR = "#e6eef7";
 
+// Assign colors to each "bar". Loops through already-used colors if more than 6 items exist
 const color = (i) => COLORS[i % COLORS.length];
 
+// Manually Drawn Icons
 const CircularIcon = () => (
   <svg
     width="14"
@@ -45,7 +48,7 @@ const HorizontalIcon = () => (
   </svg>
 );
 
-/** conic-gradient stops from cumulative percentages. */
+// conic-gradient stops from cumulative percentages.
 function donutBackground(items, total) {
   if (total === 0) return EMPTY_COLOR;
   let start = 0;
@@ -59,7 +62,7 @@ function donutBackground(items, total) {
   return `conic-gradient(${stops.join(", ")})`;
 }
 
-/** Response breakdown for Dropdown / Multiple Choice questions. */
+// Response breakdown for Dropdown / Multiple Choice questions.
 export default function ChoiceResponseChart({ items, total }) {
   const [view, setView] = useState("circular");
 
@@ -90,6 +93,7 @@ export default function ChoiceResponseChart({ items, total }) {
         </button>
       </div>
 
+      {/* Circular/Donut View */}
       {view === "circular" ? (
         <div className="chart-row">
           <div className="donut" role="img" aria-label={`${total} responses`}>
@@ -116,6 +120,7 @@ export default function ChoiceResponseChart({ items, total }) {
         </div>
       ) : (
         <div className="hbar-list">
+          {/* Horizontal Bar Graph View */}
           {items.map((item, i) => (
             <div key={item.id} className="hbar">
               <span className="hbar_label" title={item.label}>

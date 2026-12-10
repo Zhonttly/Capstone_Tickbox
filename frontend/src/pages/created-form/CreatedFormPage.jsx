@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../../api/client.js";
 import { useApp } from "../../state/AppContext.jsx";
-import RespondentQuestion from "./question/RespondentQuestion.jsx";
-import { fromApiQuestion } from "./question/questionApi.js";
+import RespondentQuestion from "../../components/question/respondent/RespondentQuestion.jsx";
+import { fromApiQuestion } from "../../components/question/questionApi.js";
+import "../../components/form/form.css";
 
-/** Owner view of a saved form: share link, publish toggle, edit, and a preview */
+// Owner view of a saved form: share link, publish toggle, edit, and a preview
 export default function CreatedFormPage() {
   const { formId } = useParams();
   const navigate = useNavigate();
@@ -81,6 +82,7 @@ export default function CreatedFormPage() {
   return (
     <main className="page page-editor">
       <div className="form-column stack">
+        {/* Share And Publish Banner */}
         <section className="banner live-banner">
           <div>
             <div className="live-banner_title">
@@ -125,6 +127,7 @@ export default function CreatedFormPage() {
           )}
         </section>
 
+        {/* Form Title And Description */}
         <section className="card card-accent form-header">
           <h2 className="view-title">{form.title || "Untitled form"}</h2>
           {form.description && (
@@ -132,6 +135,7 @@ export default function CreatedFormPage() {
           )}
         </section>
 
+        {/* Question Preview */}
         {questions.map((q) => (
           <RespondentQuestion key={q.id} question={q} />
         ))}

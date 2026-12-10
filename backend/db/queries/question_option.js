@@ -65,7 +65,9 @@ export async function questionOptionHasAnswers(id) {
 export async function updateQuestionOption(id, label, userId) {
   const sql = `
   UPDATE question_option
-  SET label = $2, updated_by = $3, updated_at = NOW()
+  SET label = $2, 
+      updated_by = $3, 
+      updated_at = NOW()
   WHERE id = $1
   RETURNING *
   `;
@@ -91,7 +93,10 @@ export async function deleteQuestionOption(id) {
 // All options of a question in order
 export async function getQuestionOptionsByQuestion(questionId) {
   const { rows } = await db.query(
-    `SELECT * FROM question_option WHERE question_id = $1 ORDER BY sort_order, id`,
+    `SELECT * 
+     FROM question_option 
+     WHERE question_id = $1 
+     ORDER BY sort_order, id`,
     [questionId],
   );
   return rows;
@@ -101,7 +106,9 @@ export async function getNextQuestionOptionSortOrder(questionId) {
   const {
     rows: [row],
   } = await db.query(
-    `SELECT COALESCE(MAX(sort_order), 0) + 1 AS next FROM question_option WHERE question_id = $1`,
+    `SELECT COALESCE(MAX(sort_order), 0) + 1 AS next 
+     FROM question_option 
+     WHERE question_id = $1`,
     [questionId],
   );
   return row.next;

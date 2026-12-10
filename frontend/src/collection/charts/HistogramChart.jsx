@@ -1,7 +1,6 @@
-/**
- * Vertical bar chart. `bars` is [{ label, count }]; `footer` is an optional
- * [left, right] pair shown under the axis (e.g. Scale's average / most common).
- */
+import "./HistogramChart.css";
+
+// Vertical bar chart.
 export default function HistogramChart({
   bars,
   total,

@@ -1,13 +1,13 @@
 import { OPTION_TYPES, getScaleRange } from "./questionTypes.js";
 
-/** Local (unsaved) ids are uuid strings; server ids are numbers */
+// Local (unsaved) ids are uuid strings; server ids are numbers
 export const isLocalId = (id) => typeof id === "string";
 
-/** Options with a non-blank label */
+// Options with a non-blank label
 export const filledOptions = (q) =>
   (q.options || []).filter((o) => o.label.trim() !== "");
 
-/** Editor question -> backend payload (null fields are dropped on create) */
+// Editor question -> backend payload (null fields are dropped on create)
 export function toApiQuestion(q, { forCreate = false } = {}) {
   const isScale = q.type === "Scale";
   const { min, max } = getScaleRange(q);
@@ -31,7 +31,7 @@ export function toApiQuestion(q, { forCreate = false } = {}) {
   return payload;
 }
 
-/** Backend question -> editor question */
+// Backend question -> editor question
 export function fromApiQuestion(q) {
   return {
     id: q.id,
@@ -48,7 +48,7 @@ export function fromApiQuestion(q) {
   };
 }
 
-/** First problem that would make the backend reject the form, or null */
+// First problem that would make the backend reject the form, or null
 export function validateForm(title, questions) {
   if (!title.trim()) return "Give your form a title.";
   for (const [i, q] of questions.entries()) {

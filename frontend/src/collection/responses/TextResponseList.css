@@ -1,0 +1,42 @@
+.result-card_footer {
+  font-size: 0.75rem;
+  color: #6b7885;
+}
+
+/* Text Answers */
+.skeleton-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.skeleton-lines > * {
+  height: 8px;
+  background: #dce8f4;
+  border-radius: 999px;
+}
+.skeleton-lines > :nth-child(1) {
+  width: 85%;
+}
+.skeleton-lines > :nth-child(2) {
+  width: 68%;
+}
+.skeleton-lines > :nth-child(3) {
+  width: 50%;
+}
+.response-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.response-list > li {
+  padding: 8px 0;
+  border-bottom: 1px solid #dce8f4;
+  font-size: 0.8125rem;
+}
+.response-list > .response-list_more {
+  color: #6b7885;
+  letter-spacing: 2px;
+}
+.response-list > li:last-child {
+  border-bottom: 0;
+}

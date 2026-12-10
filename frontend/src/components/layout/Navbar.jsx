@@ -6,7 +6,7 @@ const SIGNED_IN_LINKS = [{ to: "/forms/new", label: "New form" }];
 const linkClass = ({ isActive }) =>
   `navbar_link${isActive ? " navbar_link-active" : ""}`;
 
-/** Sticky top navigation bar. New form only shows when signed in; Collection is always visible. */
+// Sticky top navigation bar. New form only shows when signed in; Collection is always visible.
 export default function Navbar() {
   const { token, logout } = useApp();
   const navigate = useNavigate();
@@ -18,6 +18,7 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
+      {/* Brand */}
       <NavLink to="/" className="navbar_brand">
         <span className="navbar_logo">
           <span className="material-symbols-outlined" aria-hidden="true">
@@ -26,7 +27,9 @@ export default function Navbar() {
         </span>
         Tickbox
       </NavLink>
+      {/* Navigation Links */}
       <nav className="navbar_links" aria-label="Main">
+        {/* Signed-In Links */}
         {token &&
           SIGNED_IN_LINKS.map(({ to, label }) => (
             <NavLink key={to} to={to} className={linkClass}>
@@ -36,6 +39,7 @@ export default function Navbar() {
         <NavLink to="/collection" className={linkClass}>
           Collection
         </NavLink>
+        {/* Sign In / Sign Out */}
         {token ? (
           <button type="button" className="navbar_link" onClick={handleSignOut}>
             Sign out
