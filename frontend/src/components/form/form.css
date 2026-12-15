@@ -4,6 +4,21 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Per-form colors (set by FormTheme); scoped here so other pages stay white */
+.form-theme {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--site-bg, #ffffff);
+}
+.form-theme .editor-main .card,
+.form-theme .form-column .card:not(.banner) {
+  background: var(--form-bg, #ffffff);
+}
+.form-theme .design-panel {
+  background: #ffffff;
+}
 .page-editor {
   display: flex;
   flex-direction: column;

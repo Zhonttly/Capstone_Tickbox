@@ -3,7 +3,9 @@ import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../../api/client.js";
 import { useApp } from "../../state/AppContext.jsx";
 import FormHeader from "../../components/form/FormHeader.jsx";
-import AddQuestionButton from "../../components/question/editor/AddQuestionButton.jsx";
+import FormTheme from "../../components/form/FormTheme.jsx";
+import DesignPanel from "../../components/form/DesignPanel.jsx";
+import QuestionOutline from "../../components/question/editor/QuestionOutline.jsx";
 import QuestionList from "../../components/question/editor/QuestionList.jsx";
 import EditorFooter from "./EditorFooter.jsx";
 import FormView from "../../components/form/FormView.jsx";
@@ -28,6 +30,8 @@ export default function FormEditorPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [questions, setQuestions] = useState([]);
+  const [siteColor, setSiteColor] = useState("white");
+  const [formColor, setFormColor] = useState("white");
   const [isViewing, setIsViewing] = useState(false);
   const [loading, setLoading] = useState(isEdit);
   const [loadError, setLoadError] = useState("");
@@ -50,6 +54,8 @@ export default function FormEditorPage() {
         saved.current = mapped;
         setTitle(form.title ?? "");
         setDescription(form.description ?? "");
+        setSiteColor(form.site_bg_color ?? "white");
+        setFormColor(form.form_bg_color ?? "white");
         setQuestions(mapped);
         setLoading(false);
       })
@@ -67,7 +73,12 @@ export default function FormEditorPage() {
     const form = await apiFetch("/forms", {
       token,
       method: "POST",
-      body: { title: title.trim(), description: description.trim() },
+      body: {
+        title: title.trim(),
+        description: description.trim(),
+        site_bg_color: siteColor,
+        form_bg_color: formColor,
+      },
     });
     for (const q of questions) {
       await apiFetch(`/forms/${form.id}/questions`, {
@@ -84,7 +95,12 @@ export default function FormEditorPage() {
     await apiFetch(`/forms/${formId}`, {
       token,
       method: "PUT",
-      body: { title: title.trim(), description: description.trim() },
+      body: {
+        title: title.trim(),
+        description: description.trim(),
+        site_bg_color: siteColor,
+        form_bg_color: formColor,
+      },
     });
 
     // Remove questions deleted in the editor
@@ -204,6 +220,19 @@ export default function FormEditorPage() {
     setQuestions((prev) => prev.filter((q) => q.id !== id));
   }
 
+  // Move the question at index `from` to index `to`
+  function reorderQuestions(from, to) {
+    setQuestions((prev) => {
+      if (from === to || from < 0 || to < 0 || from >= prev.length || to >= prev.length) {
+        return prev;
+      }
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+  }
+
   // The copy is a new, unsaved question placed right after the original
   function copyQuestion(id) {
     setQuestions((prev) => {
@@ -244,12 +273,14 @@ export default function FormEditorPage() {
   if (isViewing) {
     return (
       <>
-        <FormView
-          title={title}
-          description={description}
-          questions={questions}
-          onEdit={() => setIsViewing(false)}
-        />
+        <FormTheme siteColor={siteColor} formColor={formColor}>
+          <FormView
+            title={title}
+            description={description}
+            questions={questions}
+            onEdit={() => setIsViewing(false)}
+          />
+        </FormTheme>
         <EditorFooter isViewing onToggleView={() => setIsViewing(false)} />
       </>
     );
@@ -257,11 +288,17 @@ export default function FormEditorPage() {
 
   return (
     <>
+      <FormTheme siteColor={siteColor} formColor={formColor}>
       <main className="page page-editor">
         <div className="editor-grid">
           {/* Editor Sidebar */}
           <aside className="editor-grid_side">
-            <AddQuestionButton onClick={addQuestion} />
+            <QuestionOutline
+              questions={questions}
+              onAdd={addQuestion}
+              onDelete={deleteQuestion}
+              onReorder={reorderQuestions}
+            />
           </aside>
 
           {/* Form Header And Questions */}
@@ -279,8 +316,19 @@ export default function FormEditorPage() {
               onCopy={copyQuestion}
             />
           </div>
+
+          {/* Design Panel */}
+          <aside className="editor-grid_side">
+            <DesignPanel
+              siteColor={siteColor}
+              formColor={formColor}
+              onSiteChange={setSiteColor}
+              onFormChange={setFormColor}
+            />
+          </aside>
         </div>
       </main>
+      </FormTheme>
       {/* Editor Action Bar */}
       <EditorFooter
         isViewing={false}
