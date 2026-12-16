@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "./ChoiceResponseChart.css";
 
-// Blues from the design tokens (--chart-1..3). Up to 6 unique colors for now
+// 6 unique colors for the bars
 const COLORS = [
   "#2f72b8",
   "#5b9fdc",

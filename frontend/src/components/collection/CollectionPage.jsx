@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { useApp } from "../state/AppContext.jsx";
+import { useApp } from "../../state/AppContext.jsx";
 import TextResponseList from "./responses/TextResponseList.jsx";
 import ChoiceResponseChart from "./charts/ChoiceResponseChart.jsx";
 import HistogramChart from "./charts/HistogramChart.jsx";
