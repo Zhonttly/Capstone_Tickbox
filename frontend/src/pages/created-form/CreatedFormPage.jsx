@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../../api/client.js";
 import { useApp } from "../../state/AppContext.jsx";
+import FormTheme from "../../components/form/FormTheme.jsx";
 import RespondentQuestion from "../../components/question/respondent/RespondentQuestion.jsx";
 import { fromApiQuestion } from "../../components/question/questionApi.js";
 import "../../components/form/form.css";
@@ -80,6 +81,7 @@ export default function CreatedFormPage() {
   }
 
   return (
+    <FormTheme siteColor={form.site_bg_color} formColor={form.form_bg_color}>
     <main className="page page-editor">
       <div className="form-column stack">
         {/* Share And Publish Banner */}
@@ -141,5 +143,6 @@ export default function CreatedFormPage() {
         ))}
       </div>
     </main>
+    </FormTheme>
   );
 }

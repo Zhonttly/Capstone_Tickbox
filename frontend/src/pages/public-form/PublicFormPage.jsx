@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { apiFetch } from "../../api/client.js";
+import FormTheme from "../../components/form/FormTheme.jsx";
 import RespondentQuestion from "../../components/question/respondent/RespondentQuestion.jsx";
 import { fromApiQuestion } from "../../components/question/questionApi.js";
 import "../../components/form/form.css";
@@ -114,6 +115,7 @@ export default function PublicFormPage() {
   }
 
   return (
+    <FormTheme siteColor={form.site_bg_color} formColor={form.form_bg_color}>
     <main className="page page-editor">
       <form className="form-column stack" onSubmit={handleSubmit} noValidate>
         {/* Form Title And Description */}
@@ -156,5 +158,6 @@ export default function PublicFormPage() {
         </div>
       </form>
     </main>
+    </FormTheme>
   );
 }
