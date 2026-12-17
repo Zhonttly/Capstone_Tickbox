@@ -88,7 +88,7 @@
 }
 .question-card_header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 180px;
+  grid-template-columns: minmax(0, 1fr) 240px;
   gap: 12px;
 }
 .question-card_preview {

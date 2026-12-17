@@ -10,6 +10,9 @@
   top: 80px;
 }
 
+.page-editor {
+  max-width: 1500px;
+}
 .page-editor .editor-grid {
   flex: 1;
 }
@@ -36,7 +39,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  max-width: 1200px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 12px 24px;
 }
