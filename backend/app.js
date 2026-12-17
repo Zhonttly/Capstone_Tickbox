@@ -12,6 +12,10 @@ import formsRouter from "#api/forms";
 import questionsRouter from "#api/questions";
 import publicRouter from "#api/public";
 
+import cors from "cors";
+
+app.use(cors({ origin: process.env.CORS_ORIGIN?.split(",") ?? true }));
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
