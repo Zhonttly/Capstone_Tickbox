@@ -23,20 +23,18 @@ export async function fetchFormDetail(formId, token) {
 
 // ---- Normalizing ----
 
-// date_value may come back as "YYYY-MM-DD" or as an ISO timestamp for local midnight.
 const toDateString = (value) => {
   if (!value) return undefined;
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return undefined;
   const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
 };
 
 // One API answer -> the value RespondentQuestion expects.
 const answerValue = (a) => {
   if (a.options?.length) {
-    // Checkbox answers are arrays of option ids; single-choice answers are one id.
     return { ids: a.options.map((o) => o.id) };
   }
   if (a.text_value != null) return a.text_value;
@@ -75,7 +73,7 @@ const formatDate = (iso) =>
 export const textValues = (result) =>
   (result?.values ?? []).filter((v) => v != null && String(v).trim() !== "");
 
-// Dates oldest first, formatted like "Nov 8, 2026".
+// Dates oldest first
 export const dateValues = (result) =>
   (result?.values ?? [])
     .map(toDateString)
