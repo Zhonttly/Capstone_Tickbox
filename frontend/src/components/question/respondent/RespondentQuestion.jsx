@@ -9,6 +9,7 @@ export default function RespondentQuestion({
   onChange,
   error = false,
   readOnly = false,
+  instanceId,
 }) {
   const { id, label, required, type, options } = question;
   const filled = (options || []).filter((o) => o.label.trim() !== "");
@@ -51,8 +52,8 @@ export default function RespondentQuestion({
           <label key={o.id} className="checkbox">
             <input
               type="radio"
-              name={`q-${id}`}
-              checked={value === o.id}
+              name={`q-${instanceId ?? "live"}-${id}`}
+              checked={value != null && String(value) === String(o.id)}
               disabled={readOnly}
               onChange={() => set(o.id)}
             />{" "}
@@ -65,7 +66,7 @@ export default function RespondentQuestion({
           <label key={o.id} className="checkbox">
             <input
               type="checkbox"
-              checked={selected.includes(o.id)}
+              checked={selected.map(String).includes(String(o.id))}
               disabled={readOnly}
               onChange={() => toggle(o.id)}
             />{" "}

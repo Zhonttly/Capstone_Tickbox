@@ -71,6 +71,7 @@ export default function ResponseList({ questions, responses, openId, onToggle })
                     value={respondentValue(q, r.answersByQuestion[q.id])}
                     onChange={() => {}}
                     readOnly
+                    instanceId={r.id}
                   />
                 ))}
               </div>
